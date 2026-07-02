@@ -1,0 +1,127 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState, useEffect } from "react";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
+import Home from "./components/Home";
+import About from "./components/About";
+import Projects from "./components/Projects";
+import MapSandbox from "./components/MapSandbox";
+import Publications from "./components/Publications";
+import Donate from "./components/Donate";
+import AIChat from "./components/AIChat";
+import { MessageSquare, ArrowUp, Compass } from "lucide-react";
+
+export default function App() {
+  const [currentTab, setCurrentTab] = useState<string>("home");
+  const [isEnglish, setIsEnglish] = useState<boolean>(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
+
+  // Scroll position monitor for floating actions
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 400) {
+        setShowScrollTop(true);
+      } else {
+        setShowScrollTop(false);
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Smooth back to top helper
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Switch tab and automatically scroll to top for seamless experience
+  const handleTabChange = (tab: string) => {
+    setCurrentTab(tab);
+    window.scrollTo({ top: 0, behavior: "instant" });
+  };
+
+  const renderActiveTab = () => {
+    switch (currentTab) {
+      case "home":
+        return <Home setCurrentTab={handleTabChange} isEnglish={isEnglish} />;
+      case "about":
+        return <About isEnglish={isEnglish} />;
+      case "projects":
+        return <Projects isEnglish={isEnglish} />;
+      case "gis":
+        return <MapSandbox isEnglish={isEnglish} />;
+      case "publications":
+        return <Publications isEnglish={isEnglish} />;
+      case "donate":
+        return <Donate isEnglish={isEnglish} />;
+      case "chat":
+        return <AIChat isEnglish={isEnglish} />;
+      default:
+        return <Home setCurrentTab={handleTabChange} isEnglish={isEnglish} />;
+    }
+  };
+
+  return (
+    <div id="oreades-app" className="min-h-screen bg-theme-bg text-theme-dark flex flex-col font-sans selection:bg-theme-lime selection:text-white">
+      
+      {/* 1. Sticky Navigation Header */}
+      <Header
+        currentTab={currentTab}
+        setCurrentTab={handleTabChange}
+        isEnglish={isEnglish}
+        setIsEnglish={setIsEnglish}
+        isMobileMenuOpen={isMobileMenuOpen}
+        setIsMobileMenuOpen={setIsMobileMenuOpen}
+      />
+
+      {/* 2. Main Page Content (Staggered transition wrapper) */}
+      <main className="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+        <div className="transition-opacity duration-300">
+          {renderActiveTab()}
+        </div>
+      </main>
+
+      {/* 3. Global Footer */}
+      <Footer setCurrentTab={handleTabChange} isEnglish={isEnglish} />
+
+      {/* 4. Floating Action Buttons (AIChat trigger & Back to top) */}
+      <div className="fixed bottom-6 right-6 z-40 flex flex-col space-y-3">
+        {/* Scroll back to top */}
+        {showScrollTop && (
+          <button
+            onClick={scrollToTop}
+            className="p-3.5 rounded-full bg-white border border-emerald-100 text-theme-forest hover:text-theme-lime hover:border-emerald-300 shadow-lg backdrop-blur-md transition-all hover:scale-110 active:scale-95"
+            title={isEnglish ? "Scroll to Top" : "Voltar ao Topo"}
+          >
+            <ArrowUp className="w-5 h-5 stroke-[2.5]" />
+          </button>
+        )}
+
+        {/* Persistent float AI floating pill */}
+        {currentTab !== "chat" && (
+          <button
+            onClick={() => handleTabChange("chat")}
+            className="flex items-center space-x-2.5 px-5 py-4 rounded-2xl bg-theme-lime text-white font-bold shadow-lg hover:bg-theme-forest hover:scale-105 active:scale-95 transition-all group"
+            title={isEnglish ? "Chat with Cerrado AI" : "Assistente Virtual IA"}
+          >
+            <MessageSquare className="w-5 h-5 fill-white" />
+            <span className="text-xs sm:text-sm font-sans tracking-wide">
+              {isEnglish ? "Ask AI" : "Pergunte à IA"}
+            </span>
+          </button>
+        )}
+      </div>
+
+    </div>
+  );
+}

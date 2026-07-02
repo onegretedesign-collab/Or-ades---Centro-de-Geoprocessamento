@@ -1,0 +1,6 @@
+{
+  "name": "Oréades - Centro de Geoprocessamento",
+  "description": "Site moderno, dinâmico e intuitivo da ONG Oréades, focado na conservação do Cerrado, geoprocessamento e planejamento ambiental.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
