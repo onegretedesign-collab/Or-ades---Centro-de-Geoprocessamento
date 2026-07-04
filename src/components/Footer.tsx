@@ -35,7 +35,7 @@ export default function Footer({ setCurrentTab, isEnglish }: FooterProps) {
 
           {/* Column 2: Quick Links */}
           <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white font-sans">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white font-serif">
               {isEnglish ? "Sitemap" : "Navegação"}
             </h4>
             <ul className="space-y-2.5 text-sm font-sans">
@@ -45,6 +45,7 @@ export default function Footer({ setCurrentTab, isEnglish }: FooterProps) {
                 { id: "projects", label: "Projetos", labelEn: "Projects" },
                 { id: "gis", label: "Geoprocessamento", labelEn: "Geoprocessing" },
                 { id: "publications", label: "Publicações", labelEn: "Publications" },
+                { id: "transparency", label: "Transparência", labelEn: "Transparency" },
                 { id: "donate", label: "Como Apoiar", labelEn: "Support Us" },
               ].map((link) => (
                 <li key={link.id}>
@@ -61,7 +62,7 @@ export default function Footer({ setCurrentTab, isEnglish }: FooterProps) {
 
           {/* Column 3: Contact Info */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white font-sans">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white font-serif">
               {isEnglish ? "Contact" : "Contato Oficial"}
             </h4>
             <ul className="space-y-3 text-sm font-sans text-emerald-100/60">
@@ -88,7 +89,7 @@ export default function Footer({ setCurrentTab, isEnglish }: FooterProps) {
 
           {/* Column 4: Newsletter or Accreditations */}
           <div className="lg:col-span-3 space-y-4">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-white font-sans">
+            <h4 className="text-sm font-bold uppercase tracking-wider text-white font-serif">
               {isEnglish ? "Accreditations" : "Certificações"}
             </h4>
             <p className="text-xs leading-relaxed font-sans mb-3 text-emerald-100/50">

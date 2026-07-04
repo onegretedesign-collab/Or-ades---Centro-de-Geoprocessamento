@@ -244,7 +244,7 @@ export default function Publications({ isEnglish }: PublicationsProps) {
 
               {/* Extra Simulated Content Preview indices */}
               <div className="space-y-2">
-                <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider font-sans">
+                <h4 className="text-xs font-bold text-zinc-400 uppercase tracking-wider font-serif">
                   {isEnglish ? "Document Index / Sections" : "Sumário do Documento"}
                 </h4>
                 <ul className="text-xs text-zinc-500 space-y-1.5 bg-emerald-50/10 p-4 rounded-xl border border-emerald-100/40 font-sans">

@@ -1,13 +1,81 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Playfair Display", Georgia, serif;
+  --font-serif: "Poppins", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-theme-bg: #F7F9F2;
   --color-theme-dark: #1B3022;
   --color-theme-forest: #2D5A27;
   --color-theme-lime: #8DB600;
 }
+
+/* Enforce Poppins Black (weight 900) for all titles and font-serif elements */
+.font-serif {
+  font-family: "Poppins", sans-serif !important;
+  font-weight: 900 !important;
+}
+
+/* Accessibility Font Scale */
+.accessibility-large-text p,
+.accessibility-large-text span:not(.font-mono),
+.accessibility-large-text a,
+.accessibility-large-text button,
+.accessibility-large-text h1,
+.accessibility-large-text h2,
+.accessibility-large-text h3,
+.accessibility-large-text h4,
+.accessibility-large-text h5,
+.accessibility-large-text h6,
+.accessibility-large-text li,
+.accessibility-large-text input,
+.accessibility-large-text textarea {
+  font-size: 115% !important;
+}
+
+.accessibility-xl-text p,
+.accessibility-xl-text span:not(.font-mono),
+.accessibility-xl-text a,
+.accessibility-xl-text button,
+.accessibility-xl-text h1,
+.accessibility-xl-text h2,
+.accessibility-xl-text h3,
+.accessibility-xl-text h4,
+.accessibility-xl-text h5,
+.accessibility-xl-text h6,
+.accessibility-xl-text li,
+.accessibility-xl-text input,
+.accessibility-xl-text textarea {
+  font-size: 130% !important;
+}
+
+/* High Contrast Mode */
+.theme-high-contrast {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+.theme-high-contrast *:not(.no-contrast) {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+  border-color: #ffffff !important;
+  box-shadow: none !important;
+}
+.theme-high-contrast a,
+.theme-high-contrast button {
+  color: #ffff00 !important;
+  border: 1.5px solid #ffffff !important;
+  background-color: #000000 !important;
+}
+.theme-high-contrast a:hover,
+.theme-high-contrast button:hover {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Grayscale Mode */
+.theme-grayscale {
+  filter: grayscale(100%) !important;
+}
+
 

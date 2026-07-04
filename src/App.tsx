@@ -18,11 +18,13 @@ import MapSandbox from "./components/MapSandbox";
 import Publications from "./components/Publications";
 import Donate from "./components/Donate";
 import AIChat from "./components/AIChat";
-import { MessageSquare, ArrowUp, Compass } from "lucide-react";
+import Transparency from "./components/Transparency";
+import { MessageSquare, ArrowUp, Compass, Heart } from "lucide-react";
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<string>("home");
-  const [isEnglish, setIsEnglish] = useState<boolean>(false);
+  const isEnglish = false;
+  const setIsEnglish = () => {};
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
   const [showScrollTop, setShowScrollTop] = useState<boolean>(false);
 
@@ -62,6 +64,8 @@ export default function App() {
         return <MapSandbox isEnglish={isEnglish} />;
       case "publications":
         return <Publications isEnglish={isEnglish} />;
+      case "transparency":
+        return <Transparency isEnglish={isEnglish} />;
       case "donate":
         return <Donate isEnglish={isEnglish} />;
       case "chat":
@@ -94,16 +98,19 @@ export default function App() {
       {/* 3. Global Footer */}
       <Footer setCurrentTab={handleTabChange} isEnglish={isEnglish} />
 
-      {/* 4. Floating Action Buttons (AIChat trigger & Back to top) */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col space-y-3">
-        {/* Scroll back to top */}
-        {showScrollTop && (
+      {/* 4. Floating Action Buttons */}
+      <div className="fixed bottom-6 right-6 z-40 flex flex-col space-y-3 items-end">
+        {/* Persistent float Apoiar button (Floating Donate) */}
+        {currentTab !== "donate" && (
           <button
-            onClick={scrollToTop}
-            className="p-3.5 rounded-full bg-white border border-emerald-100 text-theme-forest hover:text-theme-lime hover:border-emerald-300 shadow-lg backdrop-blur-md transition-all hover:scale-110 active:scale-95"
-            title={isEnglish ? "Scroll to Top" : "Voltar ao Topo"}
+            onClick={() => handleTabChange("donate")}
+            className="flex items-center space-x-2.5 px-5 py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-lg hover:scale-105 active:scale-95 transition-all group border border-amber-400/20"
+            title="Apoiar a Oréades"
           >
-            <ArrowUp className="w-5 h-5 stroke-[2.5]" />
+            <Heart className="w-5 h-5 fill-white text-white animate-pulse" />
+            <span className="text-xs sm:text-sm font-sans tracking-wide">
+              Apoiar a Causa
+            </span>
           </button>
         )}
 
@@ -112,12 +119,23 @@ export default function App() {
           <button
             onClick={() => handleTabChange("chat")}
             className="flex items-center space-x-2.5 px-5 py-4 rounded-2xl bg-theme-lime text-white font-bold shadow-lg hover:bg-theme-forest hover:scale-105 active:scale-95 transition-all group"
-            title={isEnglish ? "Chat with Cerrado AI" : "Assistente Virtual IA"}
+            title="Pergunte à IA"
           >
             <MessageSquare className="w-5 h-5 fill-white" />
             <span className="text-xs sm:text-sm font-sans tracking-wide">
-              {isEnglish ? "Ask AI" : "Pergunte à IA"}
+              Pergunte à IA
             </span>
+          </button>
+        )}
+
+        {/* Scroll back to top */}
+        {showScrollTop && (
+          <button
+            onClick={scrollToTop}
+            className="p-3.5 rounded-full bg-white border border-emerald-100 text-theme-forest hover:text-theme-lime hover:border-emerald-300 shadow-lg backdrop-blur-md transition-all hover:scale-110 active:scale-95"
+            title="Voltar ao Topo"
+          >
+            <ArrowUp className="w-5 h-5 stroke-[2.5]" />
           </button>
         )}
       </div>

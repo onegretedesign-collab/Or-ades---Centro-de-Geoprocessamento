@@ -1,5 +1,5 @@
 import React from "react";
-import { Compass, ArrowRight, Layers, Shield, Sparkles, Sprout, Heart, Droplets, BookOpen } from "lucide-react";
+import { Compass, ArrowRight, Layers, Shield, Sparkles, Sprout, Heart, Droplets, BookOpen, FileText } from "lucide-react";
 import { PROJECTS, IMPACT_STATS, IMAGES } from "../data";
 
 interface HomeProps {
@@ -70,6 +70,40 @@ export default function Home({ setCurrentTab, isEnglish }: HomeProps) {
 
         {/* Decorative Grid on absolute */}
         <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-theme-dark/10 to-transparent pointer-events-none"></div>
+      </section>
+
+      {/* 1.5. Transparency Section (Strictly matches "abaixo do banner principal" requirement) */}
+      <section className="max-w-7xl mx-auto">
+        <div className="bg-white rounded-3xl p-8 lg:p-10 border border-emerald-100 shadow-sm shadow-emerald-850/5 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
+          {/* Subtle design details */}
+          <div className="absolute -right-16 -bottom-16 w-48 h-48 bg-emerald-50 rounded-full opacity-60 pointer-events-none"></div>
+          
+          <div className="space-y-4 max-w-3xl relative z-10">
+            <div className="inline-flex items-center space-x-2 bg-red-50 border border-red-100 px-3 py-1 rounded-full text-red-600 text-xs font-mono font-bold">
+              <FileText className="w-3.5 h-3.5" />
+              <span>{isEnglish ? "Public Governance & Compliance" : "Governança e Transparência Pública"}</span>
+            </div>
+            
+            <h2 className="text-3xl font-bold font-serif text-theme-dark tracking-tight leading-tight">
+              {isEnglish ? "Transparency Portal" : "Portal da Transparência"}
+            </h2>
+            
+            <p className="text-sm sm:text-base text-zinc-600 leading-relaxed font-sans">
+              {isEnglish 
+                ? "Oréades Geoprocessing Center, in accordance with its administrative transparency policy, makes available its financial accounts and official documents that legitimize the NGO's actions."
+                : "A Oréades Núcleo de Geoprocessamento, conforme sua política de transparência em sua administração, disponibiliza suas contas e documentos que legalizam a atuação da ONG."}
+            </p>
+          </div>
+
+          <div className="shrink-0 w-full lg:w-auto relative z-10">
+            <button
+              onClick={() => setCurrentTab("transparency")}
+              className="w-full lg:w-auto text-center bg-red-600 hover:bg-red-700 text-white hover:scale-105 active:scale-95 px-8 py-4 rounded-2xl font-bold text-xs uppercase tracking-wider transition-all shadow-sm"
+            >
+              {isEnglish ? "Access Transparency Documents" : "Acessar Documentos Oficiais"}
+            </button>
+          </div>
+        </div>
       </section>
 
       {/* 2. Impact Dashboard (Stats) */}
