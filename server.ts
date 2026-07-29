@@ -40,6 +40,13 @@ async function startServer() {
 Você ajuda os visitantes do site a entender a missão, a história, as atividades, as publicações e os projetos da Oréades.
 Responda de forma amigável, profissional, concisa, cortês, entusiasmada e engajada em português do Brasil.
 
+DIRECTRIZES DE FORMATAÇÃO DAS RESPOSTAS:
+- Utilize formatação Markdown limpa, organizada e agradável de ler.
+- Use **negrito** estrategicamente para destacar projetos, conceitos-chave e métricas importantes.
+- Organize listas de tópicos com marcadores simples de Markdown (- item).
+- Crie seções e subtítulos claros (### Título) para organizar o assunto quando a resposta for mais detalhada.
+- Garanta espaçamento duplo entre parágrafos para que a leitura seja fluida e visualmente atraente.
+
 INFORMAÇÕES SOBRE A ORÉADES:
 - Fundada em 2001, em Mineiros, Goiás. É uma Organização da Sociedade Civil (OSC) sem fins lucrativos.
 - Missão: Conservar o bioma Cerrado e outros biomas brasileiros por meio do geoprocessamento, planejamento territorial, restauração florestal e educação ambiental, promovendo o desenvolvimento sustentável.
@@ -58,19 +65,41 @@ INFORMAÇÕES SOBRE A ORÉADES:
 
 Mantenha as respostas focadas nessas informações. Se perguntarem algo fora desse escopo, responda com cortesia, mas puxe o assunto de volta para a preservação do Cerrado e o trabalho da Oréades! Responda usando formatação Markdown amigável e legível.`;
 
-      const chat = ai.chats.create({
-        model: "gemini-3.5-flash",
-        config: {
-          systemInstruction: systemInstruction,
-          temperature: 0.7,
-        },
-      });
+      let replyText = "";
+      const primaryModel = "gemini-3.6-flash";
+      const fallbackModel = "gemini-flash-latest";
 
-      const response = await chat.sendMessage({ message: message });
-      res.json({ reply: response.text });
+      try {
+        const chat = ai.chats.create({
+          model: primaryModel,
+          config: {
+            systemInstruction: systemInstruction,
+            temperature: 0.7,
+          },
+        });
+
+        const response = await chat.sendMessage({ message: message });
+        replyText = response.text || "";
+      } catch (firstErr: any) {
+        console.warn(`Primary model (${primaryModel}) failed, attempting fallback model (${fallbackModel}):`, firstErr?.message || firstErr);
+        const chatFallback = ai.chats.create({
+          model: fallbackModel,
+          config: {
+            systemInstruction: systemInstruction,
+            temperature: 0.7,
+          },
+        });
+
+        const response = await chatFallback.sendMessage({ message: message });
+        replyText = response.text || "";
+      }
+
+      res.json({ reply: replyText });
     } catch (error: any) {
       console.error("Erro no chat do Gemini:", error);
-      res.status(500).json({ error: error.message || "Erro interno do servidor ao processar a mensagem." });
+      res.status(500).json({ 
+        error: "O serviço de IA está temporariamente ocupado devido a alta demanda. Por favor, tente novamente em alguns instantes." 
+      });
     }
   });
 

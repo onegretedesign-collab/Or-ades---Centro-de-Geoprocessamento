@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { MessageSquare, Send, Sparkles, User, HelpCircle, Loader2, RefreshCw } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import Markdown from "react-markdown";
 
 interface ChatMessage {
   id: string;
@@ -125,7 +126,7 @@ export default function AIChat({ isEnglish }: AIChatProps) {
               {isEnglish ? "Oréades AI Assistant" : "Assistente Virtual Oréades"}
             </h3>
             <span className="text-[10px] font-mono text-theme-forest block mt-0.5">
-              Powered by Gemini 3.5 Flash
+              Powered by Gemini 3.6 Flash
             </span>
           </div>
         </div>
@@ -163,14 +164,56 @@ export default function AIChat({ isEnglish }: AIChatProps) {
                 </div>
 
                 {/* Bubble message */}
-                <div className={`max-w-[78%] px-5 py-3.5 rounded-2xl leading-relaxed text-sm shadow-sm border ${
+                <div className={`max-w-[85%] sm:max-w-[78%] px-5 py-4 rounded-2xl leading-relaxed text-sm shadow-sm border ${
                   isBot 
                     ? "bg-emerald-50/40 border-emerald-100/50 text-zinc-800 rounded-tl-none" 
                     : "bg-theme-forest border-theme-forest text-white rounded-tr-none"
                 }`}>
-                  {/* Render content - split by lines for basic layout or standard text */}
-                  <div className={`space-y-2 whitespace-pre-line ${isBot ? "text-zinc-700" : "text-white"}`}>
-                    {msg.text}
+                  <div className={`text-sm leading-relaxed ${isBot ? "text-zinc-700" : "text-white"}`}>
+                    <Markdown
+                      components={{
+                        h1: ({ children }) => (
+                          <h1 className={`text-base font-bold font-serif my-2.5 pb-1 border-b ${isBot ? "text-theme-dark border-emerald-100" : "text-white border-emerald-600/50"}`}>
+                            {children}
+                          </h1>
+                        ),
+                        h2: ({ children }) => (
+                          <h2 className={`text-sm font-bold font-serif my-2 ${isBot ? "text-theme-dark" : "text-white"}`}>
+                            {children}
+                          </h2>
+                        ),
+                        h3: ({ children }) => (
+                          <h3 className={`text-sm font-bold font-serif my-2 ${isBot ? "text-theme-dark" : "text-white"}`}>
+                            {children}
+                          </h3>
+                        ),
+                        p: ({ children }) => (
+                          <p className="mb-2.5 last:mb-0 leading-relaxed">{children}</p>
+                        ),
+                        strong: ({ children }) => (
+                          <strong className={`font-bold ${isBot ? "text-emerald-950 bg-emerald-100/70 px-1 py-0.5 rounded" : "text-white font-black"}`}>
+                            {children}
+                          </strong>
+                        ),
+                        ul: ({ children }) => (
+                          <ul className="my-2.5 space-y-2 pl-1">{children}</ul>
+                        ),
+                        ol: ({ children }) => (
+                          <ol className="my-2.5 space-y-2 pl-4 list-decimal">{children}</ol>
+                        ),
+                        li: ({ children }) => (
+                          <li className="flex items-start gap-2">
+                            <span className={`font-bold select-none shrink-0 text-base leading-snug ${isBot ? "text-theme-forest" : "text-emerald-200"}`}>•</span>
+                            <span className="flex-1">{children}</span>
+                          </li>
+                        ),
+                        hr: () => (
+                          <hr className={`my-3 border-t ${isBot ? "border-emerald-100" : "border-emerald-600/50"}`} />
+                        ),
+                      }}
+                    >
+                      {msg.text}
+                    </Markdown>
                   </div>
                 </div>
               </motion.div>
