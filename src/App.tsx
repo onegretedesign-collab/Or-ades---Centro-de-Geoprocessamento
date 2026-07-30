@@ -76,7 +76,7 @@ export default function App() {
   };
 
   return (
-    <div id="oreades-app" className="min-h-screen bg-theme-bg text-theme-dark flex flex-col font-sans selection:bg-theme-lime selection:text-white">
+    <div id="oreades-app" className="min-h-screen bg-theme-bg text-theme-dark flex flex-col font-sans selection:bg-theme-lime selection:text-white overflow-x-hidden">
       
       {/* 1. Sticky Navigation Header */}
       <Header
@@ -89,7 +89,7 @@ export default function App() {
       />
 
       {/* 2. Main Page Content (Staggered transition wrapper) */}
-      <main className="flex-grow max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+      <main className="flex-grow max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-6 sm:py-10">
         <div className="transition-opacity duration-300">
           {renderActiveTab()}
         </div>
@@ -99,15 +99,15 @@ export default function App() {
       <Footer setCurrentTab={handleTabChange} isEnglish={isEnglish} />
 
       {/* 4. Floating Action Buttons */}
-      <div className="fixed bottom-6 right-6 z-40 flex flex-col space-y-3 items-end">
+      <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col space-y-2.5 items-end">
         {/* Persistent float Apoiar button (Floating Donate) */}
         {currentTab !== "donate" && (
           <button
             onClick={() => handleTabChange("donate")}
-            className="flex items-center space-x-2.5 px-5 py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-lg hover:scale-105 active:scale-95 transition-all group border border-amber-400/20"
+            className="flex items-center space-x-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-lg hover:scale-105 active:scale-95 transition-all group border border-amber-400/20"
             title="Apoiar a Oréades"
           >
-            <Heart className="w-5 h-5 fill-white text-white animate-pulse" />
+            <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-white text-white animate-pulse" />
             <span className="text-xs sm:text-sm font-sans tracking-wide">
               Apoiar a Causa
             </span>
@@ -118,10 +118,10 @@ export default function App() {
         {currentTab !== "chat" && (
           <button
             onClick={() => handleTabChange("chat")}
-            className="flex items-center space-x-2.5 px-5 py-4 rounded-2xl bg-theme-lime text-white font-bold shadow-lg hover:bg-theme-forest hover:scale-105 active:scale-95 transition-all group"
+            className="flex items-center space-x-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl bg-theme-lime text-white font-bold shadow-lg hover:bg-theme-forest hover:scale-105 active:scale-95 transition-all group"
             title="Pergunte à IA"
           >
-            <MessageSquare className="w-5 h-5 fill-white" />
+            <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 fill-white" />
             <span className="text-xs sm:text-sm font-sans tracking-wide">
               Pergunte à IA
             </span>
@@ -132,10 +132,10 @@ export default function App() {
         {showScrollTop && (
           <button
             onClick={scrollToTop}
-            className="p-3.5 rounded-full bg-white border border-emerald-100 text-theme-forest hover:text-theme-lime hover:border-emerald-300 shadow-lg backdrop-blur-md transition-all hover:scale-110 active:scale-95"
+            className="p-3 sm:p-3.5 rounded-full bg-white border border-emerald-100 text-theme-forest hover:text-theme-lime hover:border-emerald-300 shadow-lg backdrop-blur-md transition-all hover:scale-110 active:scale-95"
             title="Voltar ao Topo"
           >
-            <ArrowUp className="w-5 h-5 stroke-[2.5]" />
+            <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
           </button>
         )}
       </div>

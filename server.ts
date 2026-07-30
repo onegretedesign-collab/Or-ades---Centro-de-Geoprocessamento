@@ -12,6 +12,39 @@ async function startServer() {
 
   app.use(express.json());
 
+  // In-memory newsletter subscribers storage
+  const subscribers = new Set<string>();
+
+  // API Route for Newsletter Subscription
+  app.post("/api/newsletter", (req: express.Request, res: express.Response) => {
+    try {
+      const { email } = req.body;
+      if (!email || typeof email !== "string" || !email.includes("@") || !email.includes(".")) {
+        res.status(400).json({ error: "E-mail inválido. Por favor, forneça um endereço de e-mail válido." });
+        return;
+      }
+
+      const normalizedEmail = email.trim().toLowerCase();
+      
+      const isAlreadySubscribed = subscribers.has(normalizedEmail);
+      subscribers.add(normalizedEmail);
+
+      console.log(`[Newsletter] Novo cadastro realizado: ${normalizedEmail} (Total: ${subscribers.size})`);
+
+      res.json({
+        success: true,
+        message: isAlreadySubscribed 
+          ? "Este e-mail já está inscrito em nosso informativo. Atualizamos suas preferências!"
+          : "Inscrição realizada com sucesso! Você receberá nosso informativo ambiental.",
+        email: normalizedEmail,
+        isNew: !isAlreadySubscribed,
+      });
+    } catch (err: any) {
+      console.error("Erro ao processar inscrição na newsletter:", err);
+      res.status(500).json({ error: "Erro interno ao registrar inscrição. Tente novamente." });
+    }
+  });
+
   // API Route for Gemini Chat about Oréades
   app.post("/api/chat", async (req: express.Request, res: express.Response) => {
     try {

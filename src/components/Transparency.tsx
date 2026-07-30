@@ -593,7 +593,7 @@ Gerado automaticamente em: ${new Date().toLocaleDateString()}
           </button>
 
           {/* Year Filter */}
-          <div className="ml-auto flex items-center space-x-2">
+          <div className="w-full sm:w-auto sm:ml-auto flex items-center justify-between sm:justify-start space-x-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-emerald-50">
             <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider font-sans">
               {isEnglish ? "Year" : "Ano"}:
             </span>
@@ -748,21 +748,21 @@ Gerado automaticamente em: ${new Date().toLocaleDateString()}
 
       {/* HIGH-FIDELITY MODAL DOCUMENT VIEWER (with Config System) */}
       {activeDoc && (
-        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-4 bg-zinc-950/70 backdrop-blur-sm">
+        <div className="fixed inset-0 z-50 overflow-y-auto flex items-center justify-center p-2 sm:p-4 bg-zinc-950/70 backdrop-blur-sm">
           
-          <div className="bg-white rounded-3xl max-w-3xl w-full border border-emerald-100 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-white rounded-3xl max-w-3xl w-full max-h-[92vh] flex flex-col border border-emerald-100 shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             
             {/* Modal Header */}
-            <div className="bg-theme-forest text-white px-6 py-5 flex items-center justify-between">
+            <div className="bg-theme-forest text-white px-4 py-4 sm:px-6 sm:py-5 flex items-center justify-between shrink-0">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-theme-lime rounded-xl flex items-center justify-center text-white">
-                  <FileText className="w-5 h-5" />
+                <div className="w-9 h-9 sm:w-10 sm:h-10 bg-theme-lime rounded-xl flex items-center justify-center text-white shrink-0">
+                  <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-base font-serif leading-tight">
+                  <h3 className="font-bold text-sm sm:text-base font-serif leading-tight">
                     {isEnglish ? activeDoc.nameEn : activeDoc.name}
                   </h3>
-                  <p className="text-[10px] font-mono text-emerald-200 uppercase mt-0.5">
+                  <p className="text-[9px] sm:text-[10px] font-mono text-emerald-200 uppercase mt-0.5">
                     {isEnglish ? "TRANS-ID" : "CÓDIGO"}: ORE-{activeDoc.id.toUpperCase()} • {activeDoc.year}
                   </p>
                 </div>
@@ -776,7 +776,7 @@ Gerado automaticamente em: ${new Date().toLocaleDateString()}
             </div>
 
             {/* Modal Body Tabs */}
-            <div className="p-6 space-y-6">
+            <div className="p-4 sm:p-6 space-y-4 sm:space-y-6 overflow-y-auto flex-1">
               
               {/* Custom File URL Configuration (Admin Panel) */}
               <div className="bg-emerald-50/30 rounded-2xl p-5 border border-emerald-100 space-y-4">

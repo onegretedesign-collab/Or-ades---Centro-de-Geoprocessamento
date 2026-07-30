@@ -120,10 +120,10 @@ export default function Home({ setCurrentTab, isEnglish }: HomeProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-8 text-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8 text-center">
             {IMPACT_STATS.map((stat, idx) => (
-              <div key={idx} className="space-y-2 p-6 rounded-2xl bg-theme-bg border border-emerald-50/80">
-                <span className="text-4xl sm:text-5xl font-black font-serif text-theme-forest block tracking-tight">
+              <div key={idx} className="space-y-2 p-5 sm:p-6 rounded-2xl bg-theme-bg border border-emerald-50/80">
+                <span className="text-3xl sm:text-5xl font-black font-serif text-theme-forest block tracking-tight">
                   {stat.value}
                 </span>
                 <span className="text-xs sm:text-sm font-bold font-sans text-theme-dark/70 block">

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Check, Filter, Calendar, Award, Sparkles, MapPin, Eye } from "lucide-react";
 import { PROJECTS } from "../data";
+import InteractiveActionMap from "./InteractiveActionMap";
 
 interface ProjectsProps {
   isEnglish: boolean;
@@ -37,6 +38,11 @@ export default function Projects({ isEnglish }: ProjectsProps) {
             ? "We design and execute environmental initiatives utilizing custom cartography and community mobilization."
             : "Desenvolvemos iniciativas robustas que unem a precisão dos satélites ao trabalho prático com proprietários de terras e coletores de sementes."}
         </p>
+      </section>
+
+      {/* Featured Interactive Map Section */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <InteractiveActionMap isEnglish={isEnglish} />
       </section>
 
       {/* Filter Category Tabs */}

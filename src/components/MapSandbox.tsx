@@ -467,12 +467,12 @@ export default function MapSandbox({ isEnglish }: MapSandboxProps) {
           </div>
 
           {/* Interactive coordinate query indicator (Bottom bar) */}
-          <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm px-4 py-3 rounded-2xl border border-emerald-100/80 flex flex-col md:flex-row md:items-center justify-between text-xs gap-2 shadow-sm pointer-events-none">
+          <div className="relative sm:absolute mt-3 sm:mt-0 bottom-2 sm:bottom-4 left-0 sm:left-4 right-0 sm:right-4 bg-white/95 backdrop-blur-sm px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-2xl border border-emerald-100/80 flex flex-col sm:flex-row sm:items-center justify-between text-xs gap-2 shadow-sm pointer-events-none">
             <div className="flex items-center space-x-3 text-zinc-500">
-              <Compass className="w-5 h-5 text-theme-forest shrink-0" />
+              <Compass className="w-4 h-4 sm:w-5 sm:h-5 text-theme-forest shrink-0" />
               <div>
                 <span className="font-semibold text-theme-dark">{isEnglish ? "Interactive GPS Cursor" : "Cursor GPS Interativo"}: </span>
-                <span className="font-mono text-theme-forest font-bold">
+                <span className="font-mono text-theme-forest font-bold text-[10px] sm:text-xs">
                   {customCoord 
                     ? `LAT: ${customCoord.lat} | LNG: ${customCoord.lng}` 
                     : selectedFeature 
@@ -481,7 +481,7 @@ export default function MapSandbox({ isEnglish }: MapSandboxProps) {
                 </span>
               </div>
             </div>
-            <div className="text-[11px] text-zinc-400 font-mono text-right shrink-0">
+            <div className="text-[10px] sm:text-[11px] text-zinc-400 font-mono text-left sm:text-right shrink-0">
               {isEnglish ? "COORD. SYSTEM: SIRGAS2000" : "SISTEMA DE COORDENADAS: SIRGAS2000"}
             </div>
           </div>

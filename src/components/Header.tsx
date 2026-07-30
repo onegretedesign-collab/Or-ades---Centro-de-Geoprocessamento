@@ -101,7 +101,7 @@ export default function Header({
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-theme-forest border-t border-white/10 py-4 px-4 space-y-2">
+        <div className="lg:hidden bg-theme-forest border-t border-white/10 py-4 px-4 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl">
           {menuItems.map((item) => {
             const active = currentTab === item.id;
             return (

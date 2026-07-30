@@ -113,16 +113,16 @@ export default function AIChat({ isEnglish }: AIChatProps) {
   };
 
   return (
-    <div className="max-w-4xl mx-auto bg-white border border-emerald-100 rounded-3xl overflow-hidden shadow-sm flex flex-col h-[650px]">
+    <div className="max-w-4xl mx-auto bg-white border border-emerald-100 rounded-3xl overflow-hidden shadow-sm flex flex-col h-[520px] sm:h-[650px]">
       
       {/* Header bar */}
-      <div className="bg-emerald-50/50 px-6 py-4 border-b border-emerald-100/60 flex items-center justify-between">
+      <div className="bg-emerald-50/50 px-4 py-3 sm:px-6 sm:py-4 border-b border-emerald-100/60 flex items-center justify-between">
         <div className="flex items-center space-x-3">
           <div className="bg-emerald-50 p-2 rounded-xl border border-emerald-100/50">
-            <Sparkles className="w-5 h-5 text-theme-forest" />
+            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-theme-forest" />
           </div>
           <div>
-            <h3 className="font-bold font-serif text-theme-dark text-base leading-tight">
+            <h3 className="font-bold font-serif text-theme-dark text-sm sm:text-base leading-tight">
               {isEnglish ? "Oréades AI Assistant" : "Assistente Virtual Oréades"}
             </h3>
             <span className="text-[10px] font-mono text-theme-forest block mt-0.5">
@@ -141,7 +141,7 @@ export default function AIChat({ isEnglish }: AIChatProps) {
       </div>
 
       {/* Messages viewport */}
-      <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-emerald-50/5">
+      <div className="flex-1 overflow-y-auto p-3.5 sm:p-6 space-y-4 sm:space-y-6 bg-emerald-50/5">
         <AnimatePresence initial={false}>
           {messages.map((msg) => {
             const isBot = msg.sender === "bot";
