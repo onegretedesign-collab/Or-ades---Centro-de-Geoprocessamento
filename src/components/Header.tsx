@@ -27,23 +27,21 @@ export default function Header({
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-theme-forest text-white shadow-md">
+    <header className="sticky top-0 z-50 w-full bg-zinc-900 border-b border-zinc-800/80 text-white shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           
           {/* Logo */}
-          <div className="flex-shrink-0 flex items-center space-x-3 cursor-pointer" onClick={() => setCurrentTab("home")}>
-            <div className="w-10 h-10 bg-theme-lime rounded-xl flex items-center justify-center font-extrabold text-2xl text-white shadow-sm shadow-emerald-950/10">
-              O
-            </div>
-            <div className="flex flex-col">
-              <span className="text-xl font-black font-sans tracking-tight leading-none text-white">
-                ORÉADES
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.2em] opacity-85 text-emerald-100 font-sans mt-0.5">
-                {isEnglish ? "Geoprocessing Center" : "Centro de Geoprocessamento"}
-              </span>
-            </div>
+          <div 
+            className="flex-shrink-0 flex items-center cursor-pointer transition-opacity hover:opacity-90" 
+            onClick={() => setCurrentTab("home")}
+            title="Oréades - Centro de Geoprocessamento"
+          >
+            <img 
+              src="https://i.postimg.cc/HxhKBXtb/LOGO.png" 
+              alt="Oréades - Centro de Geoprocessamento" 
+              className="h-12 sm:h-14 w-auto max-w-[220px] sm:max-w-[280px] object-contain py-1"
+            />
           </div>
 
           {/* Desktop Navigation */}
@@ -101,7 +99,7 @@ export default function Header({
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-theme-forest border-t border-white/10 py-4 px-4 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl">
+        <div className="lg:hidden bg-zinc-900 border-t border-white/10 py-4 px-4 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl">
           {menuItems.map((item) => {
             const active = currentTab === item.id;
             return (
