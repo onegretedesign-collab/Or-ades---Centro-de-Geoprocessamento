@@ -79,6 +79,27 @@ export default function CarbonCredits({ isEnglish }: CarbonCreditsProps) {
   const [selectedAlbum, setSelectedAlbum] = useState<ProjectAlbum | null>(null);
   const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
 
+  // Keyboard navigation for photo viewer
+  React.useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!selectedAlbum || activePhotoIndex === null) return;
+      if (e.key === "ArrowLeft") {
+        setActivePhotoIndex((prev) =>
+          prev !== null ? (prev === 0 ? selectedAlbum.images.length - 1 : prev - 1) : 0
+        );
+      } else if (e.key === "ArrowRight") {
+        setActivePhotoIndex((prev) =>
+          prev !== null ? (prev === selectedAlbum.images.length - 1 ? 0 : prev + 1) : 0
+        );
+      } else if (e.key === "Escape") {
+        setActivePhotoIndex(null);
+        setSelectedAlbum(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedAlbum, activePhotoIndex]);
+
   // Search and Category filter for PDFs
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedCategory, setSelectedCategory] = useState<string>("Todos");
@@ -1264,7 +1285,10 @@ export default function CarbonCredits({ isEnglish }: CarbonCreditsProps) {
           {projectAlbums.map((album) => (
             <div
               key={album.id}
-              onClick={() => setSelectedAlbum(album)}
+              onClick={() => {
+                setSelectedAlbum(album);
+                setActivePhotoIndex(0);
+              }}
               className="bg-white border border-emerald-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg hover:border-emerald-300 transition-all duration-300 group cursor-pointer flex flex-col justify-between"
             >
               <div className="h-52 overflow-hidden relative bg-zinc-50 flex items-center justify-center p-2">
@@ -1586,246 +1610,188 @@ export default function CarbonCredits({ isEnglish }: CarbonCreditsProps) {
         </div>
       )}
 
-      {/* 7. MODAL DO ÁLBUM DE FOTOS (Exibe a grade de fotos do álbum selecionado) */}
+      {/* 7. MODAL DO ÁLBUM DE FOTOS - VISUALIZADOR MINIMALISTA SEM MOLDURA E SEM DESCRIÇÃO */}
       {selectedAlbum && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="absolute inset-0" onClick={() => { setSelectedAlbum(null); setActivePhotoIndex(null); }} />
+        <>
+          {/* A) MODO FOTO EM TELA CHEIA (MINIMALISTA) */}
+          {activePhotoIndex !== null ? (
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md select-none animate-in fade-in duration-200">
+              
+              {/* Clique no fundo para fechar */}
+              <div 
+                className="absolute inset-0 cursor-pointer" 
+                onClick={() => { setSelectedAlbum(null); setActivePhotoIndex(null); }} 
+              />
 
-          <div className="bg-white rounded-3xl p-5 sm:p-7 max-w-5xl w-full shadow-2xl relative z-10 border border-emerald-100 space-y-6 text-left max-h-[92vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
-            
-            {/* Modal Header */}
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-4 shrink-0">
-              <div className="flex items-center space-x-3">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 p-2 flex items-center justify-center shrink-0">
-                  <img
-                    src={selectedAlbum.coverUrl}
-                    alt={selectedAlbum.title}
-                    className="max-h-full max-w-full object-contain"
-                  />
-                </div>
-                <div>
-                  <div className="flex items-center space-x-2">
-                    <span className="bg-theme-forest text-white text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full">
-                      Álbum do Projeto
-                    </span>
-                    <span className="text-xs font-mono font-bold text-emerald-800">
-                      {selectedAlbum.images.length} {selectedAlbum.images.length === 1 ? "Imagem" : "Imagens"}
-                    </span>
-                  </div>
-                  <h3 className="text-xl sm:text-2xl font-bold font-serif text-zinc-900 leading-tight">
+              {/* Barra Superior Flutuante Minimalista */}
+              <div className="absolute top-4 left-4 right-4 z-30 flex items-center justify-between pointer-events-none">
+                {/* Título e Contador de Fotos */}
+                <div className="pointer-events-auto flex items-center space-x-2.5 bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 text-white shadow-2xl">
+                  <span className="font-bold text-xs sm:text-sm font-serif tracking-wide text-zinc-200 line-clamp-1 max-w-[200px] sm:max-w-xs">
                     {selectedAlbum.title}
-                  </h3>
+                  </span>
+                  <span className="text-white/30">•</span>
+                  <span className="text-xs font-mono font-bold text-emerald-400">
+                    {activePhotoIndex + 1} / {selectedAlbum.images.length}
+                  </span>
+                </div>
+
+                {/* Botões de Ação: Grade de Fotos & Fechar */}
+                <div className="pointer-events-auto flex items-center space-x-2">
+                  <button
+                    onClick={() => setActivePhotoIndex(null)}
+                    className="px-3.5 py-2 rounded-full bg-black/60 hover:bg-white/20 text-white text-xs font-bold backdrop-blur-md border border-white/15 transition-all flex items-center space-x-1.5 cursor-pointer hover:scale-105 active:scale-95 shadow-xl"
+                    title="Ver todas as fotos em grade"
+                  >
+                    <Grid className="w-4 h-4 text-emerald-400" />
+                    <span className="hidden sm:inline">Grade</span>
+                  </button>
+
+                  <button
+                    onClick={() => { setSelectedAlbum(null); setActivePhotoIndex(null); }}
+                    className="p-2 sm:p-2.5 rounded-full bg-black/60 hover:bg-white/20 text-white backdrop-blur-md border border-white/15 transition-all cursor-pointer hover:scale-105 active:scale-95 shadow-xl"
+                    title="Fechar (Esc)"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
                 </div>
               </div>
 
-              <button
-                onClick={() => { setSelectedAlbum(null); setActivePhotoIndex(null); }}
-                className="p-2 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition-colors cursor-pointer"
-                title="Fechar Álbum"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
+              {/* IMAGEM CENTRAL MINIMALISTA (SEM MOLDURA, SEM QUADRO BRANCO, SEM DESCRIÇÃO) */}
+              <div className="relative z-10 max-w-[94vw] max-h-[92vh] flex items-center justify-center pointer-events-auto p-2">
+                <img
+                  key={selectedAlbum.images[activePhotoIndex].id}
+                  src={selectedAlbum.images[activePhotoIndex].directUrl}
+                  alt={selectedAlbum.images[activePhotoIndex].title}
+                  className="max-h-[90vh] max-w-[94vw] w-auto h-auto object-contain select-none shadow-2xl transition-all duration-300"
+                  onError={(e) => {
+                    (e.target as HTMLElement).setAttribute(
+                      "src",
+                      "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1200"
+                    );
+                  }}
+                />
+              </div>
 
-            {/* Photos Grid inside Modal */}
-            <div className="flex-1 overflow-y-auto pr-1 space-y-4">
-              <p className="text-xs sm:text-sm text-zinc-600 font-sans">
-                {selectedAlbum.description} Clique em qualquer foto abaixo para expandir e visualizar em tela cheia.
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {selectedAlbum.images.map((img, idx) => (
-                  <div
-                    key={img.id}
-                    onClick={() => setActivePhotoIndex(idx)}
-                    className="bg-white border border-emerald-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-md hover:border-emerald-300 transition-all duration-300 flex flex-col justify-between group cursor-pointer"
+              {/* PASSADORES DOS LADOS (Side Navigation Arrows) */}
+              {selectedAlbum.images.length > 1 && (
+                <>
+                  {/* Passador Esquerdo */}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActivePhotoIndex((prev) =>
+                        prev !== null ? (prev === 0 ? selectedAlbum.images.length - 1 : prev - 1) : 0
+                      );
+                    }}
+                    className="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 z-30 p-3 sm:p-4 rounded-full bg-black/50 hover:bg-white/25 text-white/90 hover:text-white backdrop-blur-md border border-white/20 transition-all shadow-2xl cursor-pointer hover:scale-110 active:scale-95 group"
+                    title="Foto Anterior (Seta Esquerda)"
                   >
-                    <div className="h-44 bg-zinc-100 overflow-hidden relative flex items-center justify-center">
-                      <img
-                        src={img.directUrl}
-                        alt={img.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        onError={(e) => {
-                          (e.target as HTMLElement).setAttribute("src", "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800");
-                        }}
-                      />
-                      <span className="absolute top-2 left-2 bg-black/60 backdrop-blur-md text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded-full">
-                        {idx + 1} / {selectedAlbum.images.length}
-                      </span>
-                      <div className="absolute inset-0 bg-theme-forest/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                        <span className="bg-white/95 text-zinc-900 text-xs font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center space-x-1.5">
-                          <Maximize2 className="w-3.5 h-3.5 text-theme-forest" />
-                          <span>Expandir</span>
-                        </span>
-                      </div>
-                    </div>
+                    <ChevronLeft className="w-7 h-7 sm:w-10 sm:h-10 group-hover:-translate-x-0.5 transition-transform" />
+                  </button>
 
-                    <div className="p-3 space-y-1">
-                      <h4 className="font-bold text-xs text-zinc-900 font-serif line-clamp-1 group-hover:text-theme-forest transition-colors">
-                        {img.title}
-                      </h4>
-                      <p className="text-[11px] text-zinc-500 line-clamp-2 leading-tight">
-                        {img.caption}
+                  {/* Passador Direito */}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setActivePhotoIndex((prev) =>
+                        prev !== null ? (prev === selectedAlbum.images.length - 1 ? 0 : prev + 1) : 0
+                      );
+                    }}
+                    className="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 z-30 p-3 sm:p-4 rounded-full bg-black/50 hover:bg-white/25 text-white/90 hover:text-white backdrop-blur-md border border-white/20 transition-all shadow-2xl cursor-pointer hover:scale-110 active:scale-95 group"
+                    title="Próxima Foto (Seta Direita)"
+                  >
+                    <ChevronRight className="w-7 h-7 sm:w-10 sm:h-10 group-hover:translate-x-0.5 transition-transform" />
+                  </button>
+                </>
+              )}
+
+            </div>
+          ) : (
+            /* B) MODO GRADE DO ÁLBUM (ACERVO COMPLETO) */
+            <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
+              <div className="absolute inset-0 cursor-pointer" onClick={() => { setSelectedAlbum(null); setActivePhotoIndex(null); }} />
+
+              <div className="bg-zinc-950 border border-zinc-800 rounded-3xl p-5 sm:p-7 max-w-5xl w-full shadow-2xl relative z-10 text-white text-left max-h-[92vh] flex flex-col overflow-hidden animate-in zoom-in-95 duration-200">
+                
+                {/* Header do Acervo */}
+                <div className="flex items-center justify-between border-b border-zinc-800 pb-4 shrink-0">
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 p-2 flex items-center justify-center shrink-0">
+                      <img
+                        src={selectedAlbum.coverUrl}
+                        alt={selectedAlbum.title}
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-lg sm:text-xl font-bold font-serif text-white leading-tight">
+                        {selectedAlbum.title}
+                      </h3>
+                      <p className="text-xs text-zinc-400 font-mono">
+                        {selectedAlbum.location} • {selectedAlbum.images.length} Fotos Registradas
                       </p>
                     </div>
                   </div>
-                ))}
-              </div>
-            </div>
 
-            {/* Modal Footer */}
-            <div className="pt-3 border-t border-zinc-100 flex items-center justify-between shrink-0">
-              <span className="text-xs text-zinc-500 font-mono">
-                {selectedAlbum.location} • {selectedAlbum.images.length} Fotos Registradas
-              </span>
-              <button
-                onClick={() => { setSelectedAlbum(null); setActivePhotoIndex(null); }}
-                className="px-5 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold rounded-xl transition-all cursor-pointer"
-              >
-                Fechar
-              </button>
-            </div>
-
-          </div>
-        </div>
-      )}
-
-      {/* 8. MODAL LIGHTBOX EM TELA CHEIA (Para a foto selecionada no álbum) */}
-      {selectedAlbum && activePhotoIndex !== null && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/90 backdrop-blur-md animate-in fade-in duration-200">
-          <div className="absolute inset-0" onClick={() => setActivePhotoIndex(null)} />
-
-          <div className="bg-white rounded-3xl p-5 sm:p-7 max-w-4xl w-full shadow-2xl relative z-10 border border-emerald-100 space-y-4 text-left max-h-[92vh] flex flex-col justify-between overflow-hidden animate-in zoom-in-95 duration-200">
-            
-            {/* Header */}
-            <div className="flex items-center justify-between border-b border-zinc-100 pb-3 shrink-0">
-              <div className="flex items-center space-x-2">
-                <span className="bg-theme-forest text-white text-[10px] font-mono font-bold uppercase px-2.5 py-0.5 rounded-full">
-                  {selectedAlbum.title}
-                </span>
-                <span className="text-xs font-mono font-bold text-emerald-800">
-                  Foto {activePhotoIndex + 1} de {selectedAlbum.images.length}
-                </span>
-              </div>
-
-              <button
-                onClick={() => setActivePhotoIndex(null)}
-                className="p-2 rounded-full bg-zinc-100 hover:bg-zinc-200 text-zinc-700 transition-colors cursor-pointer"
-                title="Voltar para a lista do álbum"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Main Image Stage */}
-            <div className="relative flex-1 bg-zinc-900 rounded-2xl overflow-hidden flex items-center justify-center min-h-[300px] sm:min-h-[420px] shadow-inner">
-              <img
-                src={selectedAlbum.images[activePhotoIndex].directUrl}
-                alt={selectedAlbum.images[activePhotoIndex].title}
-                className="max-h-[55vh] max-w-full object-contain transition-all duration-300"
-                onError={(e) => {
-                  (e.target as HTMLElement).setAttribute("src", "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1200");
-                }}
-              />
-
-              {/* Prev Button */}
-              {selectedAlbum.images.length > 1 && (
-                <button
-                  onClick={() =>
-                    setActivePhotoIndex((prev) =>
-                      prev !== null ? (prev === 0 ? selectedAlbum.images.length - 1 : prev - 1) : 0
-                    )
-                  }
-                  className="absolute left-3 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md transition-all shadow-lg cursor-pointer hover:scale-110"
-                  title="Foto Anterior"
-                >
-                  <ChevronLeft className="w-6 h-6" />
-                </button>
-              )}
-
-              {/* Next Button */}
-              {selectedAlbum.images.length > 1 && (
-                <button
-                  onClick={() =>
-                    setActivePhotoIndex((prev) =>
-                      prev !== null ? (prev === selectedAlbum.images.length - 1 ? 0 : prev + 1) : 0
-                    )
-                  }
-                  className="absolute right-3 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 hover:bg-black/90 text-white backdrop-blur-md transition-all shadow-lg cursor-pointer hover:scale-110"
-                  title="Próxima Foto"
-                >
-                  <ChevronRight className="w-6 h-6" />
-                </button>
-              )}
-            </div>
-
-            {/* Caption Box */}
-            <div className="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 space-y-1 shrink-0">
-              <h4 className="text-xs font-mono font-bold uppercase text-theme-forest flex items-center gap-1">
-                <ImageIcon className="w-3.5 h-3.5 text-theme-lime" />
-                {selectedAlbum.images[activePhotoIndex].title}
-              </h4>
-              <p className="text-xs sm:text-sm text-zinc-700 font-sans leading-relaxed">
-                {selectedAlbum.images[activePhotoIndex].caption}
-              </p>
-            </div>
-
-            {/* Controls */}
-            <div className="flex items-center justify-between gap-3 pt-2 border-t border-zinc-100 shrink-0">
-              <div className="flex items-center space-x-2">
-                {selectedAlbum.images.length > 1 && (
-                  <>
-                    <button
-                      onClick={() =>
-                        setActivePhotoIndex((prev) =>
-                          prev !== null ? (prev === 0 ? selectedAlbum.images.length - 1 : prev - 1) : 0
-                        )
-                      }
-                      className="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold rounded-xl transition-all flex items-center space-x-1 cursor-pointer"
-                    >
-                      <ChevronLeft className="w-4 h-4" />
-                      <span className="hidden sm:inline">Anterior</span>
-                    </button>
-
-                    <button
-                      onClick={() =>
-                        setActivePhotoIndex((prev) =>
-                          prev !== null ? (prev === selectedAlbum.images.length - 1 ? 0 : prev + 1) : 0
-                        )
-                      }
-                      className="px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold rounded-xl transition-all flex items-center space-x-1 cursor-pointer"
-                    >
-                      <span className="hidden sm:inline">Próxima</span>
-                      <ChevronRight className="w-4 h-4" />
-                    </button>
-                  </>
-                )}
-              </div>
-
-              <div className="flex items-center space-x-2">
-                {selectedAlbum.images[activePhotoIndex].driveUrl !== "#" && (
-                  <a
-                    href={selectedAlbum.images[activePhotoIndex].driveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-4 py-2 bg-theme-forest hover:bg-theme-dark text-white text-xs font-bold rounded-xl shadow-md transition-all flex items-center space-x-1.5 cursor-pointer"
+                  <button
+                    onClick={() => { setSelectedAlbum(null); setActivePhotoIndex(null); }}
+                    className="p-2 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 transition-colors cursor-pointer border border-zinc-700"
+                    title="Fechar Álbum"
                   >
-                    <ExternalLink className="w-3.5 h-3.5 text-theme-lime" />
-                    <span>Ver no Google Drive</span>
-                  </a>
-                )}
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
 
-                <button
-                  onClick={() => setActivePhotoIndex(null)}
-                  className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-700 text-xs font-bold rounded-xl transition-all cursor-pointer"
-                >
-                  Voltar ao Álbum
-                </button>
+                {/* Grade de Fotos */}
+                <div className="flex-1 overflow-y-auto pr-1 py-4 space-y-4">
+                  <p className="text-xs text-zinc-400 font-sans">
+                    Clique em qualquer miniatura abaixo para abrir a foto em modo minimalista tela cheia.
+                  </p>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                    {selectedAlbum.images.map((img, idx) => (
+                      <div
+                        key={img.id}
+                        onClick={() => setActivePhotoIndex(idx)}
+                        className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden hover:border-emerald-500/50 transition-all duration-300 relative group cursor-pointer aspect-square flex items-center justify-center"
+                      >
+                        <img
+                          src={img.directUrl}
+                          alt={img.title}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          onError={(e) => {
+                            (e.target as HTMLElement).setAttribute("src", "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=400");
+                          }}
+                        />
+                        <span className="absolute bottom-1.5 left-1.5 bg-black/70 backdrop-blur-md text-white text-[9px] font-mono font-bold px-1.5 py-0.5 rounded">
+                          {idx + 1}
+                        </span>
+                        <div className="absolute inset-0 bg-emerald-500/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                          <Maximize2 className="w-5 h-5 text-white drop-shadow-lg" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Footer da Grade */}
+                <div className="pt-3 border-t border-zinc-800 flex items-center justify-between shrink-0">
+                  <span className="text-xs text-zinc-500 font-mono">
+                    Navegação por setas ativada no teclado (← →)
+                  </span>
+                  <button
+                    onClick={() => { setSelectedAlbum(null); setActivePhotoIndex(null); }}
+                    className="px-5 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-xs font-bold rounded-xl transition-all cursor-pointer border border-zinc-700"
+                  >
+                    Fechar
+                  </button>
+                </div>
+
               </div>
             </div>
-
-          </div>
-        </div>
+          )}
+        </>
       )}
 
     </div>
