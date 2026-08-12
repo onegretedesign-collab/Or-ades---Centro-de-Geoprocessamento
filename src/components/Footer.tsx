@@ -99,7 +99,6 @@ export default function Footer({ setCurrentTab, isEnglish }: FooterProps) {
                 { id: "catalog", label: "Catálogo Digital", labelEn: "Digital Catalog" },
                 { id: "publications", label: "Publicações", labelEn: "Publications" },
                 { id: "downloads", label: "Downloads", labelEn: "Downloads" },
-                { id: "partners", label: "Parceiros", labelEn: "Partners" },
                 { id: "gallery", label: "Galeria de Fotos", labelEn: "Photo Gallery" },
                 { id: "team", label: "Equipe", labelEn: "Team" },
                 { id: "programs", label: "Programas", labelEn: "Programs" },

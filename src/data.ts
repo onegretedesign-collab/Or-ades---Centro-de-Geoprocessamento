@@ -3,10 +3,10 @@ import { Project, DocumentItem, NewsItem, TeamMember } from "./types";
 export const IMAGES = {
   heroBg: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1920", // Nature/forest
   cerradoLandscape: "https://images.unsplash.com/photo-1628155930542-3c7a64e2c833?auto=format&fit=crop&q=80&w=1200", // Savannah landscape
-  plantingSeed: "https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&q=80&w=1200", // Plant seed in earth
-  gisMapping: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=1200", // GIS analysis / screens
-  educationClass: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=1200", // Kids in nature
-  riverSpring: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&q=80&w=1200", // Clean mountain river
+  plantingSeed: "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=1200", // Plant seed and young seedling sprout in soil
+  gisMapping: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=1200", // Geographic cartography & GIS topographic mapping
+  educationClass: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=1200", // Environmental education outdoors
+  riverSpring: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&q=80&w=1200", // Clean river spring with riparian forest
 };
 
 export const PROJECTS: Project[] = [

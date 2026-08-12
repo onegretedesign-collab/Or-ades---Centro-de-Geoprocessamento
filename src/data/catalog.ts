@@ -4,7 +4,7 @@ export interface CatalogItem {
   title: string;
   titleEn: string;
   scientificName?: string;
-  category: "mudas" | "geoprocessamento" | "publicacoes" | "sociobiodiversidade";
+  category: "mudas" | "geoprocessamento" | "publicacoes" | "sociobiodiversidade" | "albuns";
   categoryLabel: string;
   categoryLabelEn: string;
   description: string;
@@ -58,7 +58,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     categoryLabelEn: "Seedlings & Seeds",
     description: "Árvore de grande porte com frutos de elevadíssimo valor socioeconômico. A castanha de baru é fonte de renda para comunidades rurais.",
     descriptionEn: "Large canopy tree with high socioeconomic fruit value. The baru nut provides sustainable income for rural families.",
-    imageUrl: "https://images.unsplash.com/photo-1463936575829-25148e1db1b8?auto=format&fit=crop&q=80&w=800",
+    imageUrl: "https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=800",
     priceOrStatus: "R$ 15,00 / muda",
     badge: "Sociobiodiversidade",
     featured: true,
@@ -152,7 +152,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     categoryLabelEn: "GIS Services",
     description: "Delimitação de precisão centimétrica de Reserva Legal, APPs, vegetação nativa e áreas consolidadas para conformidade com o Código Florestal.",
     descriptionEn: "Centimeter-precision mapping of Legal Reserves, APPs, native vegetation, and consolidated land for environmental compliance.",
-    imageUrl: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800",
+    imageUrl: "https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&q=80&w=800",
     priceOrStatus: "Serviço sob orçamento",
     badge: "Certificado SIG",
     featured: true,
@@ -302,5 +302,51 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     ],
     longDetails: "Um produto delicioso que incentiva os produtores a manterem a flora silvestre intacta para o pasto apícola, unindo conservação ambiental e desenvolvimento econômico sustentável.",
     longDetailsEn: "A delicious product encouraging landowners to preserve native vegetation for bee foraging, merging environmental conservation with sustainable economic growth."
+  },
+  {
+    id: "album-dia-d-ambiente",
+    code: "ALB-001",
+    title: "Álbum Fotográfico: Dia D+ Ambiente",
+    titleEn: "Photo Album: Dia D+ Ambiente Event",
+    category: "albuns",
+    categoryLabel: "Álbuns de Campo",
+    categoryLabelEn: "Field Photo Albums",
+    description: "Acervo de 186 fotografias de alta resolução documentando a mobilização socioambiental e reflorestamento comunitário.",
+    descriptionEn: "Collection of 186 high-resolution field photos documenting community environmental mobilization and planting.",
+    imageUrl: "https://lh3.googleusercontent.com/d/11OFSsEk6Oui6kZj_662eVPYzirnnQAQ6",
+    priceOrStatus: "186 Fotos Registradas",
+    badge: "Acervo Oficial",
+    featured: true,
+    specs: [
+      { label: "Total de Imagens", labelEn: "Total Images", value: "186 Registros Fotográficos" },
+      { label: "Localização", labelEn: "Location", value: "Sudoeste Goiano / Parque das Emas" },
+      { label: "Acesso", labelEn: "Access", value: "Acesso Livre / Google Drive Integrado" },
+      { label: "Licença", labelEn: "License", value: "Uso Institucional e Educacional" }
+    ],
+    longDetails: "Galeria e acervo fotográfico de campo cobrindo as ações do evento Dia D+ Ambiente promovido pela Oréades no Sudoeste de Goiás.",
+    longDetailsEn: "Field photo album covering the activities of the Dia D+ Ambiente event held by Oréades in southwestern Goiás."
+  },
+  {
+    id: "album-corredores-biodiversidade",
+    code: "ALB-002",
+    title: "Álbum Fotográfico: Corredores de Biodiversidade",
+    titleEn: "Photo Album: Biodiversity Corridors",
+    category: "albuns",
+    categoryLabel: "Álbuns de Campo",
+    categoryLabelEn: "Field Photo Albums",
+    description: "Acervo de 54 fotos georreferenciadas do monitoramento de fauna, flora e conectividade florestal no Cerrado.",
+    descriptionEn: "Collection of 54 georeferenced photos monitoring wildlife, flora, and forest connectivity in the Cerrado.",
+    imageUrl: "https://lh3.googleusercontent.com/d/1ztVmgQx6LbgwjF9j-47sqU1qWviHRrHO",
+    priceOrStatus: "54 Fotos Registradas",
+    badge: "Georreferenciado",
+    featured: true,
+    specs: [
+      { label: "Total de Imagens", labelEn: "Total Images", value: "54 Registros Georreferenciados" },
+      { label: "Localização", labelEn: "Location", value: "Corredores Ecológicos / Mineiros-GO" },
+      { label: "Acesso", labelEn: "Access", value: "Acesso Livre / Mapeamento SIG" },
+      { label: "Licença", labelEn: "License", value: "Uso Científico e Ambiental" }
+    ],
+    longDetails: "Fotografias técnicas e científicas documentando o estado de conservação dos corredores biológicos entre fragmentos do Cerrado.",
+    longDetailsEn: "Technical and scientific photos documenting the conservation status of ecological corridors connecting Cerrado fragments."
   }
 ];

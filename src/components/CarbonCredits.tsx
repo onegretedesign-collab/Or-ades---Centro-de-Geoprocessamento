@@ -34,6 +34,7 @@ interface PartnerImage {
   category: string;
   imageUrl: string;
   description: string;
+  websiteUrl?: string;
 }
 
 interface PDFReport {
@@ -526,38 +527,6 @@ export default function CarbonCredits({ isEnglish }: CarbonCreditsProps) {
           caption: "Mapeamento e inventário taxonômico de parcelas permanentes."
         }
       ]
-    },
-    {
-      id: "plantio-mudas",
-      title: "Plantio de Mudas Nativas para Restauração",
-      location: "Bacia do Rio Formoso",
-      coverUrl: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=1000",
-      description: "Mudas de Baru, Jatobá e Ipê destinadas ao reflorestamento de áreas degradadas.",
-      images: [
-        {
-          id: "plant-01",
-          title: "Viveiro e Prepara de Mudas",
-          driveUrl: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=1000",
-          directUrl: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=1000",
-          caption: "Mudas de espécies nativas do Cerrado selecionadas para reflorestamento e recomposição de APPs."
-        }
-      ]
-    },
-    {
-      id: "corredores-agua",
-      title: "Monitoramento de Corredores de Água",
-      location: "Sudoeste Goiano",
-      coverUrl: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&q=80&w=1000",
-      description: "Florestas de galeria e APPs protegidas sob o programa de conservação e REDD+.",
-      images: [
-        {
-          id: "agua-01",
-          title: "Proteção de Nascentes e Matas Ciliares",
-          driveUrl: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&q=80&w=1000",
-          directUrl: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&q=80&w=1000",
-          caption: "Preservação contínua de recursos hídricos e vegetação ripária protegida."
-        }
-      ]
     }
   ];
 
@@ -565,52 +534,59 @@ export default function CarbonCredits({ isEnglish }: CarbonCreditsProps) {
   const partnerImages: PartnerImage[] = [
     {
       id: 1,
-      title: "Parceiro do Projeto de Carbono 01",
+      title: "Natura - Bem Estar Bem",
       category: "Apoio Institucional",
       imageUrl: "https://i.postimg.cc/75ZZ3WXd/0fd354e8dc.gif",
-      description: "Entidade parceira na validação de inventário florestal e créditos de carbono no Cerrado."
+      description: "Entidade parceira na validação de inventário florestal e créditos de carbono no Cerrado.",
+      websiteUrl: "https://www.natura.com.br"
     },
     {
       id: 2,
-      title: "Parceiro do Projeto de Carbono 02",
+      title: "Conservação Internacional Brasil",
       category: "Fomento Socioambiental",
       imageUrl: "https://i.postimg.cc/LJ88tbNd/62ae1f52df.gif",
-      description: "Cooperação financeira e técnica para restauração de nascentes e bacias hídricas."
+      description: "Cooperação financeira e técnica para restauração de nascentes e bacias hídricas.",
+      websiteUrl: "https://www.conservation.org/brasil"
     },
     {
       id: 3,
-      title: "Parceiro do Projeto de Carbono 03",
+      title: "Comunidade Cedro - Centro de Plantas Medicinais",
       category: "Conservação & Sustentabilidade",
       imageUrl: "https://i.postimg.cc/sMggYNKk/62c7d9d493.gif",
-      description: "Incentivo à proteção do bioma Cerrado e geração de renda comunitária."
+      description: "Incentivo à proteção do bioma Cerrado, resgate de plantas medicinais e sustentabilidade comunitária.",
+      websiteUrl: "https://www.oreades.org.br"
     },
     {
       id: 4,
-      title: "Parceiro do Projeto de Carbono 04",
+      title: "UNIFIMES - Centro Universitário de Mineiros",
       category: "Pesquisa & Monitoramento",
       imageUrl: "https://i.postimg.cc/nXhh4P0f/75a37d6985.gif",
-      description: "Apoio ao monitoramento por satélite e geoprocessamento do estoque de biomassa."
+      description: "Apoio ao monitoramento por satélite, sensoriamento remoto e geoprocessamento do estoque de biomassa.",
+      websiteUrl: "https://www.fimes.edu.br"
     },
     {
       id: 5,
-      title: "Reserva Conservada & Unidade de Proteção",
-      category: "Área de Preservação",
+      title: "UEG - Universidade Estadual de Goiás",
+      category: "Área de Preservação & Pesquisa",
       imageUrl: "https://i.postimg.cc/QFddQySv/7b8ef7a26b.jpg",
-      description: "Área de conservação monitorada para projetos REDD+ e restauração florestal."
+      description: "Parceria acadêmica e científica para pesquisas de conservação ambiental e unidades de proteção no Cerrado.",
+      websiteUrl: "https://www.ueg.br"
     },
     {
       id: 6,
-      title: "Área de Manejo e Reflorestamento Nativo",
-      category: "Corredor Ecológico",
+      title: "EMATER Goiás",
+      category: "Corredor Ecológico & Manejo",
       imageUrl: "https://i.postimg.cc/0zyyYBcq/87637ed7fb.jpg",
-      description: "Talhões georreferenciados para retenção e sequestro contínuo de CO₂e no solo e biomassa."
+      description: "Assistência técnica e extensão rural para reflorestamento nativo, agricultura familiar e manejo sustentável.",
+      websiteUrl: "https://www.emater.go.gov.br"
     },
     {
       id: 7,
-      title: "Parque Nacional das Emas - Reserva de Carbono",
+      title: "Parque Nacional das Emas - ICMBio",
       category: "Unidade de Conservação Federal",
       imageUrl: "https://i.postimg.cc/qNvvs5jr/parque-das-emas15772a2ac7.jpg",
-      description: "Área de influência do projeto de conservação de biodiversidade e créditos socioambientais."
+      description: "Área de influência do projeto de conservação da biodiversidade, prevenção a incêndios e reserva de carbono.",
+      websiteUrl: "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidades-de-conservacao/unidades-de-conservacao-centro-oeste/parna-das-emas"
     }
   ];
 
@@ -1315,6 +1291,26 @@ export default function CarbonCredits({ isEnglish }: CarbonCreditsProps) {
                   {partner.title}
                 </h4>
               </div>
+
+              {partner.websiteUrl && (
+                <div className="w-full pt-2 border-t border-zinc-100 flex items-center justify-between text-[11px] font-bold">
+                  <span className="text-theme-forest flex items-center space-x-1">
+                    <Maximize2 className="w-3 h-3" />
+                    <span>Detalhes</span>
+                  </span>
+                  <a
+                    href={partner.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="text-emerald-700 hover:text-theme-forest flex items-center space-x-1 hover:underline"
+                    title={`Acessar site oficial de ${partner.title}`}
+                  >
+                    <span>Visitar Site</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -1360,19 +1356,23 @@ export default function CarbonCredits({ isEnglish }: CarbonCreditsProps) {
               {selectedPartner.description}
             </p>
 
-            <div className="flex items-center justify-end space-x-3 pt-2">
-              <a
-                href={selectedPartner.imageUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-4 py-2 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold rounded-xl transition-all flex items-center space-x-1.5"
-              >
-                <ExternalLink className="w-3.5 h-3.5" />
-                <span>Abrir Imagem em Nova Aba</span>
-              </a>
+            <div className="flex items-center justify-between pt-2 border-t border-zinc-100">
+              {selectedPartner.websiteUrl ? (
+                <a
+                  href={selectedPartner.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-5 py-2.5 bg-theme-forest hover:bg-theme-dark text-white text-xs font-bold rounded-xl transition-all flex items-center space-x-2 shadow-md cursor-pointer"
+                >
+                  <ExternalLink className="w-4 h-4 text-theme-lime" />
+                  <span>Acessar Site Oficial</span>
+                </a>
+              ) : (
+                <div />
+              )}
               <button
                 onClick={() => setSelectedPartner(null)}
-                className="px-5 py-2 bg-theme-forest hover:bg-theme-dark text-white text-xs font-bold rounded-xl shadow-md transition-all cursor-pointer"
+                className="px-6 py-2.5 bg-zinc-100 hover:bg-zinc-200 text-zinc-800 text-xs font-bold rounded-xl transition-all cursor-pointer"
               >
                 Fechar
               </button>

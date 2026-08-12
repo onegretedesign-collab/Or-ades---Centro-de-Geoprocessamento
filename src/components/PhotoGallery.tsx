@@ -103,6 +103,30 @@ const galleryAlbums: ProjectAlbum[] = [
     isLogoCover: false,
     description: `Registro fotográfico completo do evento Dia D+ Ambiente (${diaDPlusAlbumImages.length} fotos). Ações socioambientais e preservação.`,
     images: diaDPlusAlbumImages
+  },
+  {
+    id: "corredores-biodiversidade",
+    title: "Corredores de Biodiversidade",
+    location: "Sudoeste Goiano",
+    coverUrl: "https://lh3.googleusercontent.com/d/1ztVmgQx6LbgwjF9j-47sqU1qWviHRrHO",
+    isLogoCover: true,
+    description: "Mapeamento e monitoramento contínuo dos corredores ecológicos no Cerrado com registros fotográficos georreferenciados.",
+    images: [
+      {
+        id: "corridor-01",
+        title: "Corredores de Biodiversidade - Registro 01",
+        driveUrl: "https://lh3.googleusercontent.com/d/1ztVmgQx6LbgwjF9j-47sqU1qWviHRrHO",
+        directUrl: "https://lh3.googleusercontent.com/d/1ztVmgQx6LbgwjF9j-47sqU1qWviHRrHO",
+        caption: "Acompanhamento da cobertura vegetal nativa e conectividade de ecossistemas no Cerrado."
+      },
+      {
+        id: "corridor-02",
+        title: "Monitoramento de Fauna e Flora",
+        driveUrl: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1000",
+        directUrl: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1000",
+        caption: "Levantamento biológico em campo e geoprocessamento da vegetação nativa."
+      }
+    ]
   }
 ];
 

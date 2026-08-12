@@ -22,7 +22,8 @@ import {
   PhoneCall, 
   ArrowRight,
   ShieldAlert,
-  TreePine
+  TreePine,
+  Camera
 } from "lucide-react";
 
 interface DigitalCatalogProps {
@@ -195,6 +196,7 @@ export default function DigitalCatalog({ isEnglish = false }: DigitalCatalogProp
             { id: "mudas", label: "Mudas & Sementes", labelEn: "Seedlings & Seeds", icon: Sprout },
             { id: "geoprocessamento", label: "Serviços SIG", labelEn: "GIS Services", icon: MapPin },
             { id: "publicacoes", label: "Guias & Publicações", labelEn: "Guides & Books", icon: BookOpen },
+            { id: "albuns", label: "Álbuns Fotográficos (2)", labelEn: "Photo Albums (2)", icon: Camera },
             { id: "sociobiodiversidade", label: "Sociobiodiversidade", labelEn: "Sociobiodiversity", icon: ShoppingBag },
           ].map((cat) => {
             const Icon = cat.icon;

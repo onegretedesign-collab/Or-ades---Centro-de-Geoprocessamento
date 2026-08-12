@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { Compass, Menu, X, Globe, MessageSquare, ChevronDown, Download, Handshake, Camera, Users, Layers, GraduationCap, FolderKanban, BookOpen, Leaf } from "lucide-react";
+import { Compass, Menu, X, Globe, MessageSquare, ChevronDown, Download, Camera, Users, Layers, GraduationCap, FolderKanban, BookOpen, Leaf } from "lucide-react";
 
 interface HeaderProps {
   currentTab: string;
@@ -33,7 +33,6 @@ export default function Header({
     { id: "projects", label: "Projetos", labelEn: "Projects", icon: FolderKanban },
     { id: "catalog", label: "Catálogo Digital", labelEn: "Digital Catalog", icon: BookOpen },
     { id: "downloads", label: "Download", labelEn: "Downloads", icon: Download },
-    { id: "partners", label: "Parceiros", labelEn: "Partners", icon: Handshake },
     { id: "gallery", label: "Galeria de Fotos", labelEn: "Photo Gallery", icon: Camera },
     { id: "team", label: "Equipe", labelEn: "Team", icon: Users },
     { id: "programs", label: "Programas", labelEn: "Programs", icon: Layers },

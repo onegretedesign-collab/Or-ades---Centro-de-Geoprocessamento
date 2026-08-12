@@ -16,7 +16,6 @@ import Donate from "./components/Donate";
 import AIChat from "./components/AIChat";
 import Transparency from "./components/Transparency";
 import Downloads from "./components/Downloads";
-import Partners from "./components/Partners";
 import PhotoGallery from "./components/PhotoGallery";
 import Team from "./components/Team";
 import Programs from "./components/Programs";
@@ -73,8 +72,6 @@ export default function App() {
         return <Transparency isEnglish={isEnglish} />;
       case "downloads":
         return <Downloads isEnglish={isEnglish} />;
-      case "partners":
-        return <Partners isEnglish={isEnglish} />;
       case "gallery":
         return <PhotoGallery isEnglish={isEnglish} />;
       case "team":
