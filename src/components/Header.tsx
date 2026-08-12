@@ -1,5 +1,5 @@
-import React from "react";
-import { Compass, Menu, X, Globe, MessageSquare } from "lucide-react";
+import React, { useState, useRef, useEffect } from "react";
+import { Compass, Menu, X, Globe, MessageSquare, ChevronDown, Download, Handshake, Camera, Users, Layers, GraduationCap, FolderKanban, BookOpen, Leaf } from "lucide-react";
 
 interface HeaderProps {
   currentTab: string;
@@ -18,16 +18,43 @@ export default function Header({
   isMobileMenuOpen,
   setIsMobileMenuOpen,
 }: HeaderProps) {
+  const [isMoreOpen, setIsMoreOpen] = useState<boolean>(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
   const menuItems = [
     { id: "home", label: "Início", labelEn: "Home" },
     { id: "about", label: "Quem Somos", labelEn: "About Us" },
-    { id: "projects", label: "Projetos", labelEn: "Projects" },
     { id: "gis", label: "Geoprocessamento", labelEn: "Geoprocessing" },
     { id: "publications", label: "Publicações", labelEn: "Publications" },
   ];
 
+  const moreItems = [
+    { id: "carbon", label: "Carbono", labelEn: "Carbon Offset", icon: Leaf },
+    { id: "projects", label: "Projetos", labelEn: "Projects", icon: FolderKanban },
+    { id: "catalog", label: "Catálogo Digital", labelEn: "Digital Catalog", icon: BookOpen },
+    { id: "downloads", label: "Download", labelEn: "Downloads", icon: Download },
+    { id: "partners", label: "Parceiros", labelEn: "Partners", icon: Handshake },
+    { id: "gallery", label: "Galeria de Fotos", labelEn: "Photo Gallery", icon: Camera },
+    { id: "team", label: "Equipe", labelEn: "Team", icon: Users },
+    { id: "programs", label: "Programas", labelEn: "Programs", icon: Layers },
+    { id: "environmental-education", label: "Educação Ambiental", labelEn: "Environmental Education", icon: GraduationCap },
+  ];
+
+  const isMoreActive = moreItems.some((item) => item.id === currentTab);
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsMoreOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-50 w-full bg-zinc-900 border-b border-zinc-800/80 text-white shadow-md">
+    <header className="sticky top-0 z-50 w-full bg-theme-lime border-b border-black/10 text-black shadow-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           
@@ -45,26 +72,78 @@ export default function Header({
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex space-x-6 font-medium text-sm uppercase tracking-wider">
+          <nav className="hidden lg:flex items-center space-x-3.5 xl:space-x-5 font-medium text-xs xl:text-sm uppercase tracking-wider">
             {menuItems.map((item) => {
               const active = currentTab === item.id;
               return (
                 <button
                   key={item.id}
-                  onClick={() => setCurrentTab(item.id)}
-                  className={`relative py-2 transition-colors font-semibold font-sans ${
+                  onClick={() => {
+                    setCurrentTab(item.id);
+                    setIsMoreOpen(false);
+                  }}
+                  className={`relative py-2 transition-colors font-sans cursor-pointer ${
                     active 
-                      ? "text-theme-lime font-bold" 
-                      : "text-white/90 hover:text-theme-lime"
+                      ? "text-black font-extrabold" 
+                      : "text-black/80 hover:text-black font-bold"
                   }`}
                 >
                   {isEnglish ? item.labelEn : item.label}
                   {active && (
-                    <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-theme-lime rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-1 bg-black rounded-full" />
                   )}
                 </button>
               );
             })}
+
+            {/* Cascade / Dropdown 'Veja mais' Button */}
+            <div className="relative" ref={dropdownRef}>
+              <button
+                onClick={() => setIsMoreOpen(!isMoreOpen)}
+                className={`flex items-center space-x-1.5 py-2 px-3.5 rounded-xl transition-all font-sans cursor-pointer ${
+                  isMoreActive || isMoreOpen
+                    ? "bg-black text-theme-lime font-extrabold shadow-sm"
+                    : "bg-black/15 text-black hover:bg-black/25 font-bold"
+                }`}
+              >
+                <span>{isEnglish ? "See More" : "Veja Mais"}</span>
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isMoreOpen ? "rotate-180" : ""}`} />
+              </button>
+
+              {/* Cascade Dropdown Card */}
+              {isMoreOpen && (
+                <div className="absolute right-0 mt-2 w-64 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-2xl py-2 z-50 text-white animate-in fade-in zoom-in-95 duration-150">
+                  <div className="px-4 py-2 border-b border-zinc-800 text-[10px] font-mono font-bold text-theme-lime uppercase tracking-wider">
+                    {isEnglish ? "More Pages" : "Mais Seções & Páginas"}
+                  </div>
+
+                  <div className="py-1">
+                    {moreItems.map((subItem) => {
+                      const Icon = subItem.icon;
+                      const active = currentTab === subItem.id;
+                      return (
+                        <button
+                          key={subItem.id}
+                          onClick={() => {
+                            setCurrentTab(subItem.id);
+                            setIsMoreOpen(false);
+                          }}
+                          className={`w-full text-left px-4 py-2.5 flex items-center space-x-3 text-xs font-sans transition-all cursor-pointer ${
+                            active
+                              ? "bg-theme-lime text-black font-extrabold"
+                              : "text-zinc-200 hover:bg-zinc-800 hover:text-white"
+                          }`}
+                        >
+                          <Icon className={`w-4 h-4 shrink-0 ${active ? "text-black" : "text-theme-lime"}`} />
+                          <span>{isEnglish ? subItem.labelEn : subItem.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
           </nav>
 
           {/* Right Header Actions */}
@@ -73,13 +152,13 @@ export default function Header({
             {/* AI Assistant Call to Action */}
             <button
               onClick={() => setCurrentTab("chat")}
-              className={`flex items-center space-x-2 px-4.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 border ${
+              className={`flex items-center space-x-2 px-4.5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all duration-300 border cursor-pointer ${
                 currentTab === "chat"
-                  ? "bg-white text-theme-forest border-white shadow-sm"
-                  : "bg-transparent border-white/30 text-white hover:bg-white hover:text-theme-forest hover:border-white"
+                  ? "bg-black text-theme-lime border-black shadow-sm"
+                  : "bg-black text-white border-black hover:bg-zinc-800"
               }`}
             >
-              <MessageSquare className="w-3.5 h-3.5" />
+              <MessageSquare className="w-3.5 h-3.5 text-theme-lime" />
               <span>Pergunte à IA</span>
             </button>
           </div>
@@ -88,7 +167,7 @@ export default function Header({
           <div className="flex lg:hidden items-center space-x-3">
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="text-white hover:text-theme-lime p-2 focus:outline-none"
+              className="text-black hover:text-zinc-800 p-2 focus:outline-none cursor-pointer"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -99,7 +178,7 @@ export default function Header({
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-zinc-900 border-t border-white/10 py-4 px-4 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl">
+        <div className="lg:hidden bg-theme-lime border-t border-black/10 py-4 px-4 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl">
           {menuItems.map((item) => {
             const active = currentTab === item.id;
             return (
@@ -109,25 +188,56 @@ export default function Header({
                   setCurrentTab(item.id);
                   setIsMobileMenuOpen(false);
                 }}
-                className={`w-full text-left px-4 py-3 rounded-xl text-base font-semibold transition-all ${
+                className={`w-full text-left px-4 py-3 rounded-xl text-base transition-all cursor-pointer ${
                   active 
-                    ? "text-theme-lime bg-black/10 font-bold" 
-                    : "text-white/95 hover:text-theme-lime hover:bg-white/5"
+                    ? "text-black bg-black/15 font-extrabold" 
+                    : "text-black/90 hover:text-black hover:bg-black/10 font-bold"
                 }`}
               >
                 {isEnglish ? item.labelEn : item.label}
               </button>
             );
           })}
-          <div className="pt-3 border-t border-white/10 flex flex-col space-y-2">
+
+          {/* Mobile Veja Mais Header */}
+          <div className="pt-3 border-t border-black/10">
+            <div className="px-4 py-1 text-xs font-mono font-extrabold uppercase text-black/70 tracking-wider">
+              {isEnglish ? "See More Pages" : "Veja Mais - Outras Seções"}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2">
+              {moreItems.map((subItem) => {
+                const Icon = subItem.icon;
+                const active = currentTab === subItem.id;
+                return (
+                  <button
+                    key={subItem.id}
+                    onClick={() => {
+                      setCurrentTab(subItem.id);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold flex items-center space-x-2 transition-all cursor-pointer ${
+                      active
+                        ? "bg-black text-theme-lime font-extrabold"
+                        : "bg-black/10 text-black hover:bg-black/20"
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{isEnglish ? subItem.labelEn : subItem.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="pt-3 border-t border-black/10 flex flex-col space-y-2">
             <button
               onClick={() => {
                 setCurrentTab("chat");
                 setIsMobileMenuOpen(false);
               }}
-              className="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-theme-lime text-white font-bold hover:bg-white hover:text-theme-forest transition-all text-sm uppercase tracking-wider"
+              className="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-black text-white font-bold hover:bg-zinc-800 transition-all text-sm uppercase tracking-wider cursor-pointer"
             >
-              <MessageSquare className="w-4 h-4" />
+              <MessageSquare className="w-4 h-4 text-theme-lime" />
               <span>{isEnglish ? "Ask Cerrado AI" : "Falar com Assistente IA"}</span>
             </button>
           </div>

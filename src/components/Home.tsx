@@ -9,25 +9,27 @@ interface HomeProps {
 
 export default function Home({ setCurrentTab, isEnglish }: HomeProps) {
   return (
-    <div className="space-y-24 pb-20">
+    <div className="pb-20 w-full">
       
-      {/* 1. Hero Section */}
-      <section className="relative min-h-[85vh] flex items-center justify-center overflow-hidden rounded-3xl bg-theme-dark">
+      {/* 1. Full-Bleed Full-Screen Hero Section */}
+      <section className="relative w-full min-h-[calc(100vh-80px)] sm:min-h-[90vh] flex items-center justify-center overflow-hidden bg-theme-dark border-b border-emerald-950/40">
         {/* Background photo overlay */}
         <div className="absolute inset-0 z-0">
           <img
             src={IMAGES.heroBg}
             alt="Cerrado Reforestation"
-            className="w-full h-full object-cover opacity-30 filter brightness-90 scale-105"
+            className="w-full h-full object-cover opacity-45 filter brightness-95 contrast-110 scale-105 transition-transform duration-1000 hover:scale-100"
             referrerPolicy="no-referrer"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-theme-dark via-theme-dark/75 to-transparent"></div>
+          {/* Gradients to merge seamlessly and ensure 100% legibility */}
+          <div className="absolute inset-0 bg-gradient-to-t from-theme-dark via-theme-dark/70 to-theme-dark/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-theme-dark/60 via-transparent to-theme-dark/60"></div>
         </div>
 
         {/* Content layout */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-8 text-center space-y-8 py-16">
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 text-center space-y-8 py-20 sm:py-28">
           
-          <div className="inline-flex items-center space-x-2 bg-white/10 border border-white/20 px-4 py-2 rounded-full text-theme-lime text-xs font-mono tracking-wide shadow-sm backdrop-blur-md">
+          <div className="inline-flex items-center space-x-2 bg-white/10 border border-white/20 px-5 py-2.5 rounded-full text-theme-lime text-xs sm:text-sm font-mono tracking-wide shadow-lg backdrop-blur-md">
             <Sparkles className="w-4 h-4 text-theme-lime animate-pulse" />
             <span className="text-white font-semibold">
               {isEnglish 
@@ -36,44 +38,56 @@ export default function Home({ setCurrentTab, isEnglish }: HomeProps) {
             </span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7.5xl font-extrabold font-serif tracking-tight text-white leading-none max-w-5xl mx-auto">
-            {isEnglish ? "Preserving the " : "Preservando as "}
-            <span className="text-theme-lime">
-              {isEnglish ? "Cerrado Savannah" : "Nascentes e Florestas"}
-            </span>
-            {isEnglish ? " through Geotechnology" : " com Geotecnologia"}
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold font-serif tracking-tight text-white leading-tight max-w-4xl mx-auto drop-shadow-md">
+            {isEnglish ? (
+              <>
+                Preserving the{" "}
+                <span className="text-theme-lime">Cerrado Savannah</span>
+                <br className="hidden sm:inline" />
+                {" "}through Geotechnology
+              </>
+            ) : (
+              <>
+                Preservando as <span className="text-theme-lime">Nascentes e Florestas</span>
+                <br className="hidden sm:inline" />
+                {" "}com Geotecnologia
+              </>
+            )}
           </h1>
 
-          <p className="text-lg sm:text-xl text-emerald-100/90 font-sans max-w-3xl mx-auto leading-relaxed">
+          <p className="text-lg sm:text-xl lg:text-2xl text-emerald-100/90 font-sans max-w-3xl mx-auto leading-relaxed drop-shadow-sm font-normal">
             {isEnglish
               ? "We use geographic intelligence, seed networks, and ecological restoration to protect rivers and connect forest fragments in southwestern Goiás, Brazil."
               : "Unimos sensoriamento remoto de ponta, engajamento comunitário e reflorestamento ativo para proteger os rios e recompor o bioma Cerrado na região de Mineiros-GO."}
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 pt-6">
             <button
               onClick={() => setCurrentTab("gis")}
-              className="w-full sm:w-auto flex items-center justify-center space-x-2.5 bg-theme-lime hover:bg-theme-forest text-white px-8 py-4 rounded-2xl font-bold font-sans shadow-lg transition-all hover:scale-105"
+              className="w-full sm:w-auto flex items-center justify-center space-x-3 bg-theme-lime hover:bg-emerald-400 text-black px-9 py-4 sm:py-5 rounded-2xl font-extrabold font-sans text-base shadow-xl transition-all hover:scale-105 cursor-pointer"
             >
-              <Layers className="w-5 h-5" />
+              <Layers className="w-5 h-5 text-black" />
               <span>{isEnglish ? "Explore Interactive Map" : "Mapa Interativo SIG"}</span>
             </button>
             <button
               onClick={() => setCurrentTab("projects")}
-              className="w-full sm:w-auto flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-2xl font-bold font-sans transition-all"
+              className="w-full sm:w-auto flex items-center justify-center space-x-3 bg-white/10 hover:bg-white/20 text-white border border-white/30 px-9 py-4 sm:py-5 rounded-2xl font-bold font-sans text-base backdrop-blur-md transition-all hover:scale-105 cursor-pointer"
             >
               <span>{isEnglish ? "Our Projects" : "Conhecer Projetos"}</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        {/* Decorative Grid on absolute */}
-        <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-theme-dark/10 to-transparent pointer-events-none"></div>
+        {/* Decorative Gradient Cue */}
+        <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-theme-dark to-transparent pointer-events-none"></div>
       </section>
 
-      {/* 1.5. Transparency Section (Strictly matches "abaixo do banner principal" requirement) */}
-      <section className="max-w-7xl mx-auto">
+      {/* Main Page Body Sections (Constrained Container) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 py-16">
+        
+        {/* 1.5. Transparency Section */}
+        <section className="max-w-7xl mx-auto">
         <div className="bg-white rounded-3xl p-8 lg:p-10 border border-emerald-100 shadow-sm shadow-emerald-850/5 flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden">
           {/* Subtle design details */}
           <div className="absolute -right-16 -bottom-16 w-48 h-48 bg-emerald-50 rounded-full opacity-60 pointer-events-none"></div>
@@ -230,6 +244,12 @@ export default function Home({ setCurrentTab, isEnglish }: HomeProps) {
               >
                 {isEnglish ? "Use GIS Sandbox" : "Testar Camadas do Mapa"}
               </button>
+              <button
+                onClick={() => setCurrentTab("catalog")}
+                className="w-full sm:w-auto px-6 py-3 bg-theme-lime text-black font-extrabold rounded-xl text-sm transition-all hover:bg-emerald-400 shadow-md"
+              >
+                {isEnglish ? "Digital Catalog" : "Catálogo Digital"}
+              </button>
             </div>
           </div>
 
@@ -330,6 +350,8 @@ export default function Home({ setCurrentTab, isEnglish }: HomeProps) {
           </button>
         </div>
       </section>
+
+      </div>
 
     </div>
   );

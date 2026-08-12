@@ -3,11 +3,6 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import React, { useState, useEffect } from "react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -15,10 +10,18 @@ import Home from "./components/Home";
 import About from "./components/About";
 import Projects from "./components/Projects";
 import MapSandbox from "./components/MapSandbox";
+import DigitalCatalog from "./components/DigitalCatalog";
 import Publications from "./components/Publications";
 import Donate from "./components/Donate";
 import AIChat from "./components/AIChat";
 import Transparency from "./components/Transparency";
+import Downloads from "./components/Downloads";
+import Partners from "./components/Partners";
+import PhotoGallery from "./components/PhotoGallery";
+import Team from "./components/Team";
+import Programs from "./components/Programs";
+import EnvironmentalEducation from "./components/EnvironmentalEducation";
+import CarbonCredits from "./components/CarbonCredits";
 import { MessageSquare, ArrowUp, Compass, Heart } from "lucide-react";
 
 export default function App() {
@@ -62,10 +65,26 @@ export default function App() {
         return <Projects isEnglish={isEnglish} />;
       case "gis":
         return <MapSandbox isEnglish={isEnglish} />;
+      case "catalog":
+        return <DigitalCatalog isEnglish={isEnglish} />;
       case "publications":
         return <Publications isEnglish={isEnglish} />;
       case "transparency":
         return <Transparency isEnglish={isEnglish} />;
+      case "downloads":
+        return <Downloads isEnglish={isEnglish} />;
+      case "partners":
+        return <Partners isEnglish={isEnglish} />;
+      case "gallery":
+        return <PhotoGallery isEnglish={isEnglish} />;
+      case "team":
+        return <Team isEnglish={isEnglish} />;
+      case "programs":
+        return <Programs isEnglish={isEnglish} />;
+      case "environmental-education":
+        return <EnvironmentalEducation isEnglish={isEnglish} />;
+      case "carbon":
+        return <CarbonCredits isEnglish={isEnglish} />;
       case "donate":
         return <Donate isEnglish={isEnglish} />;
       case "chat":
@@ -89,7 +108,7 @@ export default function App() {
       />
 
       {/* 2. Main Page Content (Staggered transition wrapper) */}
-      <main className="flex-grow max-w-7xl mx-auto w-full px-3 sm:px-6 lg:px-8 py-6 sm:py-10">
+      <main className={`flex-grow w-full ${currentTab === "home" ? "py-0" : "max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-10"}`}>
         <div className="transition-opacity duration-300">
           {renderActiveTab()}
         </div>
@@ -104,7 +123,7 @@ export default function App() {
         {currentTab !== "donate" && (
           <button
             onClick={() => handleTabChange("donate")}
-            className="flex items-center space-x-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-lg hover:scale-105 active:scale-95 transition-all group border border-amber-400/20"
+            className="flex items-center space-x-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-lg hover:scale-105 active:scale-95 transition-all group border border-amber-400/20 cursor-pointer"
             title="Apoiar a Oréades"
           >
             <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-white text-white animate-pulse" />
@@ -118,7 +137,7 @@ export default function App() {
         {currentTab !== "chat" && (
           <button
             onClick={() => handleTabChange("chat")}
-            className="flex items-center space-x-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl bg-theme-lime text-white font-bold shadow-lg hover:bg-theme-forest hover:scale-105 active:scale-95 transition-all group"
+            className="flex items-center space-x-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl bg-theme-lime text-white font-bold shadow-lg hover:bg-theme-forest hover:scale-105 active:scale-95 transition-all group cursor-pointer"
             title="Pergunte à IA"
           >
             <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 fill-white" />
@@ -132,7 +151,7 @@ export default function App() {
         {showScrollTop && (
           <button
             onClick={scrollToTop}
-            className="p-3 sm:p-3.5 rounded-full bg-white border border-emerald-100 text-theme-forest hover:text-theme-lime hover:border-emerald-300 shadow-lg backdrop-blur-md transition-all hover:scale-110 active:scale-95"
+            className="p-3 sm:p-3.5 rounded-full bg-white border border-emerald-100 text-theme-forest hover:text-theme-lime hover:border-emerald-300 shadow-lg backdrop-blur-md transition-all hover:scale-110 active:scale-95 cursor-pointer"
             title="Voltar ao Topo"
           >
             <ArrowUp className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
