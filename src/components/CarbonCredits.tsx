@@ -493,66 +493,6 @@ export default function CarbonCredits({ isEnglish }: CarbonCreditsProps) {
     }
   ];
 
-  const diaDPlusIds = [
-    "11OFSsEk6Oui6kZj_662eVPYzirnnQAQ6", "1OkovatSAoVlegm8j24MAvN8HBM3JE9lL", "1yj4a1N_xfMx1NdSAthyvgp_HS8VZNwPC", "1IPG13Z3KeFbrSf6sWd4vjx2BbfQTiyEv",
-    "1oNiVCuLMFfpQH82V0N8xb3oxb4TqhpQt", "1T7xVc5yWUNS7G4nl6AeeUzTlyfjrPsHA", "1-y5RTcL_lUYXCSV9NDdPVuITzUWY9kqe", "1KgkamuB4Po25wBSquKrMykk4scF_vaTE",
-    "1oJXdxtU8FSBeKAGjrz_H1lLMDpxDSVxQ", "1T3suhJigSa6ukmnW0hMP8NoTmjpqMi9d", "1Eul52KpN7Wy4TtvdYV1z9e0PquEBZmdo", "1hA8XVXvU94U0eVPtGrIwyYMmutVzRH2n",
-    "1gw5rJ_OOTqHBLSOTNChqLSO4wp-5QkdH", "154zTKykVOTFgN_zjso-hiFgl_TBkzz7_", "17I72j7IND6DpMCgXfOvcaIPZ6nkz6F3i", "1sozCTGJtv-Z8uwkEyObO_2Ec8qrSJ3HU",
-    "16BCGtBlMTuSeffWHRVvmZr3UxquAN68e", "1N0mamvjO_oPAJHVLL1D8Rn5DRBo2iK4o", "1MHQ2j4Oih0PjHgAvpbsF9kdigablGQY6", "1eMInUstIWp1MMLF5yHtoxWn_gg74U2H_",
-    "1RtZbRU2JmdJX_mVcv7PfHXvjnXk9-iAV", "1puLmoazNGxv5ncS_qEM1ZtGEN8-oFQRE", "1geiYSQNIZbpO-e6UHQ4gzF6mfNGxiE1c", "1-G9VRGBu1-W3fGWI55SV16NpvBDHtmSI",
-    "1mLVa7bXLtg5d4_N2JZjnDrAPsWRJ5mKu", "1qOSwAvyHBJhfv4FY_cenGdORrnnFzSFi", "1jKoPtJFgj-RL89_iy2ona6V9XO23o9bQ", "1AZFGSryrt2LdCvtiTWoN1PF639NonzVp",
-    "1F0LTSgHrNcpq3MenFJZmtttwoLjf1Nq9", "1ndSscxRMAetBKcKeGrVnx35y7pP5peKf", "1HxsXSzJ2XTUdu3wC9a_h5XXsqfF6fbsw", "1QfzkZBG7UbMeUXNWXaqEE-e6nrzi1iX-",
-    "1dc8gszuvf-C89gqTxsaBybypxwKFiDVk", "11_HygzbFV7coDHVGkjl33Q-DYWiyNZr0", "1XJYqF3xInLvgYY-0JqLfD2p1myH8QeJE", "1P01ZbhI38GUHISdaKY7x8mkPLDjDRVPz",
-    "1biZaiKWPb_iKy2wo2qKwnya4tYYOSlT1", "1HqtKtXRiHilUUOHg802sK4xvQMvmUVGf", "1BJoUdYsEufLvaWLhq_0MFvN73W2trf1R", "1JBqAB1DZzSftxhPnEMYtp9Fq5e1JBOD6",
-    "1wnwZ2Q0iHYACtMOGnthdw4ko9RlXiXR0", "1gWAxlvL21oY9Z4xnLl8o8U5k56cQby_o", "1PPBpaef8uA1q5iadRa1TviLRjIhwyWV5", "1YJbKEBBPSnjg9rnasH76rFZsI7lN7YTj",
-    "1aNzOYqTxf95YwJghC5tcQ8supbJmZy96", "1RefodqsA08Y45xx4cITaKP9qRLs_TQkD", "15jYclvlHU8ESaRdyPqRUvXjNp9pQDDMY", "1Tm8Rrum7rS-CmhNtI0ierHNvOxjNwSUy",
-    "1n4QkC7qTTni1MYWgQDrFUTjLsXKknRRi", "1izkpcmPRKkh028ogDZ02HLX86F9yPOrb", "1UCuz3sUEVZsYAOmBX_UIE9oa_mJkhwwZ", "1pUURLoWwXwDkHMVpyxhNytLdotLqnrbs",
-    "1q7mLTh6SCNwCS-wrkVNawAfiyt0oZhJ1", "19tjxZtfsW3fAv5YNIJ6KH91-iTjFLEz8", "1pTr3bagiHI3LRf7qOzlK_rAUhFnF8PFi", "1RstetvGNOI_x64J9JjyAr7muRAiMFuL8",
-    "1mFs4qmuf-v2DUgIUTHSu87UrLvV4jB3s", "1YLgvJx2Z7mL09zk4JSlgMqComZy1xEup", "1Fx8KQgRB7C94-tU-CdlJJ3RWHKQpf0mt", "1120maHxWIeHngNyfPXlJj3hC_QCljOkX",
-    "1eKUK0HZg90cjCh2uqCd6xCX5U2uFTxXb", "1_55QbcNqBGvQ1wmv92mw_oyE3PAtaTAt", "1R1urzyNvBifFYqTdTcKGBpmNo_qhDC0J", "191K-7dA1xeRrmxXWshj1SyAMV23mmx84",
-    "1NxvmNWcEti9Pu0q3EYCSQlz1Ymf00Z_w", "1Hioeshvj_aInjPQy70CCRVL1CJK_bKKP", "1QbRM-S9kn_CaFF0Pbvyit4Qj-4ei9hX_", "1GnnFiHC12s9ETUST7msU3wjbQSIM4Sj1",
-    "1CQe5llnhyfIdqugION47p0_d8pKpK1tw", "1DE-mzD8xcOIDJtCX6HBGglB6FtpTTXX4", "1lIHyEi8DcIVhR6-iCfKirfD05FvcZK1-", "1OvRt2Qz_R3pqkufMdg8C_Tokt0AbC5oa",
-    "162FbF1iYUnng7ex7P5qhYeUNBs1ym6bz", "1qr8NjRs4k8O5dxYzcHMoCyZPIsdt7LkJ", "1K_jbrd-mLIG_m2f6di_7IXkPl5YzfeHZ", "1lqnm29K3VS0aUYdYe5m5oqKjwC1zIZrd",
-    "1gig9GpvY-8u3XcpkxP4YSMHnu0jyd_GW", "1T5bAeSzfd8u21gKW4hb65f50N1LKwWvS", "1600TKWCTa3leIWaXg-tqvrtxFT0xqIMA", "1n38uUP6TZ4nCBG3kgkMfSxOL-dwYTU5i",
-    "1Ni5mduoRx5vjiC14VUrE8tXBBxnrXyLA", "1FrdSwHRZBcGOBlq3qUgryXzmp0l6422n", "10YRXKaxG-j8XRKFgSH5bCTTllWqN8chy", "1KkHc7tVu-W7Gkl3TSXcweUEARdg4R40M",
-    "1q6fRtHap6GvKuGtnDh6L0T-rDPsMikCc", "1WD-ymZr86kpbHvL3ePfCf6-NBDzXekjC", "1Pnq4FqT6olYDeAxFfnbDB1zAauv2tQfc", "1oQznHB1hTbNAmWEp9WOEHp05msUyx-rX",
-    "1eVQo3R5ogXqktJpNirLc2JapTAAnnKQv", "1KNywWx_Y1zLtCq6gfD8ipfSLSzimYLlG", "1elFtvXji_YhjbKp8krsfIs56s-3lhOhy", "1SD4scmqGfYYS7e1jnMEbeiy2ZtlTwH7M",
-    "1jjsS4Zuw5ESsgzViaLCptuQS09mBMFdI", "1_6jf5jv1xljTNTqqeBvOMM3lmzoUOHfw", "1VDH0yNbkK786qm0dVHdLQ04yR1LtMK82", "1y1XzxkP00U7l4Za8BHL79kRiDLaNP_aW",
-    "1BFYAotnhQI0E1E5cjEGI-wBht1R6Dcor", "1QdyUj5syYQYDemA-ISqc7KFHvEaV4jSj", "15C7CGqlTssHw9aMT_YcUfbPZXzCUyyc7", "1gvdpvIz3VGcMxgXXmbXF8-VRbU1hj589",
-    "1oQhm5lqr36JKWjPVTFOUkncwT766ylj4", "1BMt_STcu2YYajUqEmIWDBZW6FBoZl-My", "10uTEY7f3YT76udclUAtN8lDXQW9SuIpa", "1Y0ibzXoCBX2xE2kMDK0-uQLUMSJOeqY7",
-    "17vT_iEzIElLtaoBMm0rH-OVwDk4d1zq4", "1OUephgY1_CzkccYjIQNDg4f7kw3kMzCt", "14UZHsCpQmdkn4v1pTrojCxaBSg3NVmk-", "1pA-OL7sxAnGSIcXkvnCoShbJFGb9TBKc",
-    "1iHwdGt0FtBNWg-1_69mdR0AAskwee8pR", "1jdebc27dKJ47OHBTqohXjGIQWPRzFKey", "141_q0SLb4qyatiKn7vhMd8qGilPsc84Y", "1z_FDhrzzj5AGetYfBaVsrpcNvZ6vQH2r",
-    "1tN4D-Pc8DIaex3qiMrNw3zX37xcqyG3s", "1WbPm3jW1ZRtWBWapOv2vwtvGSkyvGmDm", "1L8Rw3AMB_Glc-oPNWle9dwdb7F8CCecx", "1ygPX7Q46TdIL-hKYnT3DCRJmtqpM-km-",
-    "1IIxsooyWQSFkKFivkN9WPSd_WeSBGq0R", "1eqSoNWm8hVE-YhHuOpnrQwu4y9swL9ym", "1_gYZf94ZOUliCTxrLxf0j3Yhw-Wj2L-K", "1mRQ1fyOUwhVkzV-dOd78qS3vsh9kXqqK",
-    "1OgFev9V96jjOZ_k2qmFm8nFR05WEiWEF", "1ViAoNkBooplSJExXoTegvSC5KlE6pSx1", "1HlE0bULvLTF5EKVw0tB7fYmywVQH8Fea", "17OuK7nMsIqFgLP5RgGoJSTg_zMAydms-",
-    "1ONpVLGp5qczArVfdW0yEin8wr7vuisJr", "1MhBzLghfWrA3Scfu1Fn5ePbPBbNLGIed", "1I_Subl0rS1n_T1rAHwh7UqVAywSkICPR", "15APr9FGmxxecsNVS7dKCZYyQBn6Ki_4G",
-    "1BurwT0V9t8IPshT_Yf-Pi6Z8XqayLGcC", "1kyfxzZ4mHvpxztqtqhhQt_azFMo9Kggp", "10uutmDRa7bmqaigtLeUXnfsVNXcfXntv", "1rNZYPz8qAd7iNiVNQymp9bV9FTNGKd8z",
-    "1BYrmrozUPl8VgAAt6d8e_sjzkEOjfSQd", "1p2v1cS9o-WKJXCBo1-KN3cjf15TEwJCm", "1LQJv9RlEivrbALlka6s9fPYNSltlJex8", "1hJjW-gAMKu_Zgq_zrMZUQ27-Iv_xkOy8",
-    "1qPHBgT5hUh3XRHBiZO2ZSWN_v5z1upEv", "1ezFMi0NeXL1Yblo0zkSu25bBiXWM6JDv", "1BE69mwFeb2iukmkUcrweqEwLJqkrb5Pd", "1Sp4UyaZwvMtxr99KY4PHVkux_0wT3D9I",
-    "1sbqAz_1HhnHVjRwSGxCwOAknqD6mgZWL", "1CvRrcmMc6jSAYX_kyVSVcD8TxNJbBDx3", "1G05oegbHBxQTeZb_joZQtzFlrDFwvTCu", "1oVgOdlEmRGWr5LjfF6LrXStWZcktFBAe",
-    "1B3d9AkesI4bOzdC00QfFS3Gz0C3YiimO", "1yJVbwew23jbhKEwF_7j_JMinoV6JxAbY", "1hTOD7rkIuEM1M-xz_IovrUJrMahn2Odx", "1XYYM033CSDEWvDI7bWvGjSek3jX1MUEi",
-    "15tIWtDTI-icHxhUaZ2-CTx_4-5uROlbk", "13ZP6wN7m8DN5s9Z_X9aivS265FavyJW7", "120gXhg589fTedOeRy-Wv7OQhwd-slw1j", "1NarAuNpArMm7bfv7L1Qj1ZcmAZSmvWdL",
-    "1lMr9s2cgKM-luM_xGpuOCn5t76oZ9ZLM", "15H5bf2Hi17369uHHEdwEueUvxNerzV9H", "1bMswbE7qn880KAsobnjxetDekjZPaY2i", "1lepwqmdSgPZIhcvYYIZjhtQ6QXyMiD5d",
-    "1FBejWUqTKJypwVN4o5mnjzoy6r5sp85I", "1DyhE2Sqcxrr2apoL4KkIY8MIXNTfEiWZ", "1As75VFsMRrpCoi1Ky28LwoDV8UXjpv17", "1fGqsQTJUWo3HTCVfh8Lpha3ALJeDsVzJ",
-    "1CpCwwfwe4QZ39HrahzMYuHodyPqi-xka", "1YYXyU0eWPjBhweGh1Lwar9COhgOOobQA", "1AEGORvh5OejM2p3WLPPPDHYi_oi6cAgb", "1tZ09srFX6cdH7yg2BiQ7Ttsb_mBFwz0R",
-    "1f0ozVqAwpiMwZka7ZHZjGqU817eu5LBm", "1o1Mlas5Fw2vp7Fk9PrVIagFurNthn9Qo", "1yjo4wyx1g8KD6qkkPM9CPagXeALXizBN", "14Aj6ZuDtruQnwLt9kHlB3kIINw-UryZm",
-    "1Tr-oBE8qmrbh5iqG7GKDOaJ4Jb_Cx0F9", "1juyjxTAzjQjvwh5mi3TGKbwzNhNYyPMC", "1jXeEvuge8L3xVzZOEqyXYdgkeO_jBX29", "1iwcbqM7jGZ6zwoKOngYHYUPleVEVMGBB",
-    "1QzXnEpQ5fAO_qPjPBPi82S3lnPnf3IkV", "1U1hC9AKSUpuOmxt0OeM7IxDsOhYG_hhM", "1c5oANrmIitcgRqDO-R6IcF7E150YulFP",
-    "17kRO0Hg0W8hYDI-4CmkzFv-vC42NVlrw", "1WWUYulqmaPY2bDUkPiNT8_tffrvrSvju", "1a8-pVAuxUmDysnqSFzGzcKMTTlV9dr-r", "18K7fJDbN0GAhSwAf-bJOH14W_ldhKlEV",
-    "1VKfx6tvJbzwLZXSobF8rTx7oVimOMaDn", "1KE81tbKkPH1eK8DB5s1FZHcbQSWQgY5Z", "1bXP0PlenyA1sVfq8iC2Aq1uVakvlcXGl", "12ZCUzu7QOPz7ZvSRTxYV7u9rI-jz1RUA",
-    "187r_c2jtDF_bOfvEIv8rPXikFnnMtjmA", "1_oD8u-bWI_j4v5uZu4B7evhBeijLndjK", "15KEJzHBpMyY5lizxDBdhjNcBzTIwYNgC", "1m5mfi-4D-RQdICa8SY5hSP8Ggiwhk1fd",
-    "1mojKNGW3Q_vZaHEcH6AoRmWmkZgRo4IB", "1P57XRv7i3P31fN9UkMr_5e4f8Hj4BSGU", "1XdBfjW1TlPR5qMBYo4m1tzQ6v25n1gOu", "1-9NyLKDJ9u2U5sMNkiQpspl5JWgLf5z7",
-    "1SxaxXdSvomsyq7wurtZOOaR84Y0CR5sa"
-  ];
-
-  const diaDPlusAlbumImages: AlbumImage[] = diaDPlusIds.map((id, index) => ({
-    id: `dia-d-${index + 1}`,
-    title: `Dia D+ Ambiente - Registro ${index + 1}`,
-    driveUrl: `https://drive.google.com/file/d/${id}/view?usp=drive_link`,
-    directUrl: `https://lh3.googleusercontent.com/d/${id}`,
-    caption: `Ações ambientais, engajamento comunitário e sustentabilidade no projeto (${index + 1}/${diaDPlusIds.length}).`
-  }));
-
   // Albums list matching user's requested cards format
   const projectAlbums: ProjectAlbum[] = [
     {
@@ -563,15 +503,6 @@ export default function CarbonCredits({ isEnglish }: CarbonCreditsProps) {
       isLogoCover: true,
       description: "Mapeamento e monitoramento contínuo dos corredores ecológicos no Cerrado com 54 registros fotográficos.",
       images: corridorAlbumImages
-    },
-    {
-      id: "dia-d-ambiente",
-      title: "Dia D+ Ambiente",
-      location: "Sudoeste Goiano",
-      coverUrl: "https://lh3.googleusercontent.com/d/11OFSsEk6Oui6kZj_662eVPYzirnnQAQ6",
-      isLogoCover: false,
-      description: `Registro fotográfico completo do evento Dia D+ Ambiente (${diaDPlusAlbumImages.length} fotos). Ações socioambientais e preservação.`,
-      images: diaDPlusAlbumImages
     },
     {
       id: "inventario-biomassa",
