@@ -53,7 +53,7 @@ export default function Header({
   }, []);
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-theme-lime border-b border-black/10 text-black shadow-md">
+    <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-md border-b border-zinc-200/80 text-zinc-900 shadow-sm transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           
@@ -84,12 +84,12 @@ export default function Header({
                   className={`relative py-2 transition-colors font-sans cursor-pointer ${
                     active 
                       ? "text-black font-extrabold" 
-                      : "text-black/80 hover:text-black font-bold"
+                      : "text-zinc-700 hover:text-black font-bold"
                   }`}
                 >
                   {isEnglish ? item.labelEn : item.label}
                   {active && (
-                    <span className="absolute bottom-0 left-0 right-0 h-1 bg-black rounded-full" />
+                    <span className="absolute bottom-0 left-0 right-0 h-1 bg-theme-forest rounded-full" />
                   )}
                 </button>
               );
@@ -101,8 +101,8 @@ export default function Header({
                 onClick={() => setIsMoreOpen(!isMoreOpen)}
                 className={`flex items-center space-x-1.5 py-2 px-3.5 rounded-xl transition-all font-sans cursor-pointer ${
                   isMoreActive || isMoreOpen
-                    ? "bg-black text-theme-lime font-extrabold shadow-sm"
-                    : "bg-black/15 text-black hover:bg-black/25 font-bold"
+                    ? "bg-black text-white font-extrabold shadow-sm"
+                    : "bg-zinc-100 text-zinc-800 hover:bg-zinc-200 font-bold"
                 }`}
               >
                 <span>{isEnglish ? "See More" : "Veja Mais"}</span>
@@ -177,7 +177,7 @@ export default function Header({
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="lg:hidden bg-theme-lime border-t border-black/10 py-4 px-4 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl">
+        <div className="lg:hidden bg-white/95 backdrop-blur-md border-t border-zinc-200 py-4 px-4 space-y-2 max-h-[85vh] overflow-y-auto shadow-2xl">
           {menuItems.map((item) => {
             const active = currentTab === item.id;
             return (
@@ -189,8 +189,8 @@ export default function Header({
                 }}
                 className={`w-full text-left px-4 py-3 rounded-xl text-base transition-all cursor-pointer ${
                   active 
-                    ? "text-black bg-black/15 font-extrabold" 
-                    : "text-black/90 hover:text-black hover:bg-black/10 font-bold"
+                    ? "text-black bg-zinc-100 font-extrabold" 
+                    : "text-zinc-700 hover:text-black hover:bg-zinc-50 font-bold"
                 }`}
               >
                 {isEnglish ? item.labelEn : item.label}
@@ -199,8 +199,8 @@ export default function Header({
           })}
 
           {/* Mobile Veja Mais Header */}
-          <div className="pt-3 border-t border-black/10">
-            <div className="px-4 py-1 text-xs font-mono font-extrabold uppercase text-black/70 tracking-wider">
+          <div className="pt-3 border-t border-zinc-200">
+            <div className="px-4 py-1 text-xs font-mono font-extrabold uppercase text-zinc-500 tracking-wider">
               {isEnglish ? "See More Pages" : "Veja Mais - Outras Seções"}
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 mt-2">
@@ -216,8 +216,8 @@ export default function Header({
                     }}
                     className={`w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold flex items-center space-x-2 transition-all cursor-pointer ${
                       active
-                        ? "bg-black text-theme-lime font-extrabold"
-                        : "bg-black/10 text-black hover:bg-black/20"
+                        ? "bg-black text-white font-extrabold"
+                        : "bg-zinc-100 text-zinc-800 hover:bg-zinc-200"
                     }`}
                   >
                     <Icon className="w-4 h-4 shrink-0" />
@@ -237,7 +237,7 @@ export default function Header({
               className="flex items-center justify-center space-x-2 w-full py-3 rounded-xl bg-black text-white font-bold hover:bg-zinc-800 transition-all text-sm uppercase tracking-wider cursor-pointer"
             >
               <MessageSquare className="w-4 h-4 text-theme-lime" />
-              <span>{isEnglish ? "Ask Cerrado AI" : "Falar com Assistente IA"}</span>
+              <span>{isEnglish ? "Ask Cerrado AI" : "Pergunte à IA"}</span>
             </button>
           </div>
         </div>

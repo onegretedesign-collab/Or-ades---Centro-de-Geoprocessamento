@@ -21,7 +21,7 @@ import Team from "./components/Team";
 import Programs from "./components/Programs";
 import EnvironmentalEducation from "./components/EnvironmentalEducation";
 import CarbonCredits from "./components/CarbonCredits";
-import { MessageSquare, ArrowUp, Compass, Heart } from "lucide-react";
+import { ArrowUp, Compass, Heart } from "lucide-react";
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<string>("home");
@@ -126,20 +126,6 @@ export default function App() {
             <Heart className="w-4 h-4 sm:w-5 sm:h-5 fill-white text-white animate-pulse" />
             <span className="text-xs sm:text-sm font-sans tracking-wide">
               Apoiar a Causa
-            </span>
-          </button>
-        )}
-
-        {/* Persistent float AI floating pill */}
-        {currentTab !== "chat" && (
-          <button
-            onClick={() => handleTabChange("chat")}
-            className="flex items-center space-x-2 px-3.5 py-3 sm:px-5 sm:py-4 rounded-2xl bg-theme-lime text-white font-bold shadow-lg hover:bg-theme-forest hover:scale-105 active:scale-95 transition-all group cursor-pointer"
-            title="Pergunte à IA"
-          >
-            <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 fill-white" />
-            <span className="text-xs sm:text-sm font-sans tracking-wide">
-              Pergunte à IA
             </span>
           </button>
         )}
