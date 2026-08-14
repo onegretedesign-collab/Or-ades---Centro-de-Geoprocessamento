@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Compass, Mail, Phone, MapPin, Globe, Award, ShieldCheck, Send, CheckCircle2 } from "lucide-react";
+import { Compass, Mail, Phone, MapPin, Globe, Award, ShieldCheck, Send, CheckCircle2, Twitter, ExternalLink } from "lucide-react";
 
 interface FooterProps {
   setCurrentTab: (tab: string) => void;
@@ -81,6 +81,21 @@ export default function Footer({ setCurrentTab, isEnglish }: FooterProps) {
             <div className="flex items-center space-x-2 text-[11px] font-mono text-theme-lime bg-white/5 px-3.5 py-2 rounded-xl border border-white/10 w-fit">
               <ShieldCheck className="w-4 h-4 text-theme-lime shrink-0" />
               <span>OSCIP Cadastrada • M.J. nº 08071.011882/2004-94</span>
+            </div>
+
+            {/* Social / X Follow Button */}
+            <div className="pt-2">
+              <a
+                href="https://x.com/intent/follow?original_referer=https%3A%2F%2Fwww.oreades.org.br%2F&ref_src=twsrc%5Etfw%7Ctwcamp%5Ebuttonembed%7Ctwterm%5Efollow%7Ctwgr%5Eoreadesong&screen_name=oreadesong"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center space-x-2.5 px-4 py-2.5 bg-black/60 hover:bg-black border border-white/20 hover:border-theme-lime text-white rounded-xl text-xs font-bold transition-all shadow-md group cursor-pointer"
+                title={isEnglish ? "Follow @oreadesong on X" : "Seguir @oreadesong no X"}
+              >
+                <Twitter className="w-4 h-4 text-theme-lime group-hover:scale-110 transition-transform shrink-0" />
+                <span>{isEnglish ? "Follow @oreadesong on X" : "Seguir @oreadesong no X"}</span>
+                <ExternalLink className="w-3.5 h-3.5 text-emerald-100/50 group-hover:text-white transition-colors shrink-0 ml-1" />
+              </a>
             </div>
           </div>
 
@@ -243,6 +258,17 @@ export default function Footer({ setCurrentTab, isEnglish }: FooterProps) {
             <span className="hover:text-white transition-colors cursor-pointer">{isEnglish ? "Privacy Policy" : "Políticas de Privacidade"}</span>
             <span>&bull;</span>
             <span className="hover:text-white transition-colors cursor-pointer">{isEnglish ? "Terms of Use" : "Termos de Uso"}</span>
+            <span>&bull;</span>
+            <a
+              href="https://x.com/intent/follow?original_referer=https%3A%2F%2Fwww.oreades.org.br%2F&ref_src=twsrc%5Etfw%7Ctwcamp%5Ebuttonembed%7Ctwterm%5Efollow%7Ctwgr%5Eoreadesong&screen_name=oreadesong"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-theme-lime text-emerald-100/60 transition-colors flex items-center space-x-1 font-medium"
+              title="Seguir @oreadesong no X"
+            >
+              <Twitter className="w-3.5 h-3.5" />
+              <span>@oreadesong</span>
+            </a>
           </div>
         </div>
 

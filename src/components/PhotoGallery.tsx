@@ -247,15 +247,22 @@ export default function PhotoGallery({ isEnglish }: PhotoGalleryProps) {
       </div>
 
       {/* ÁLBUNS FOTOGRÁFICOS EM DESTAQUE */}
-      <div className="space-y-4">
+      <div className="space-y-6">
         <div className="flex items-center space-x-2">
-          <FolderKanban className="w-5 h-5 text-theme-forest" />
-          <h2 className="text-xl sm:text-2xl font-bold font-serif text-zinc-900">
-            {isEnglish ? "Featured Photo Albums" : "Álbuns Fotográficos"}
-          </h2>
+          <FolderKanban className="w-6 h-6 text-theme-forest" />
+          <div>
+            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-zinc-900">
+              {isEnglish ? "Featured Photo Albums" : "Álbuns Fotográficos"}
+            </h2>
+            <p className="text-xs sm:text-sm text-zinc-600 font-sans">
+              {isEnglish 
+                ? "Click any album below to open and browse the full collection of high-resolution field photos." 
+                : "Clique em qualquer álbum abaixo para visualizar o acervo fotográfico completo em tamanho expandido."}
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {galleryAlbums.map((album) => (
             <div
               key={album.id}
@@ -263,36 +270,57 @@ export default function PhotoGallery({ isEnglish }: PhotoGalleryProps) {
                 setSelectedAlbum(album);
                 setActivePhotoIndex(0);
               }}
-              className="bg-white border border-emerald-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-lg hover:border-emerald-300 transition-all duration-300 group cursor-pointer flex flex-col justify-between"
+              className="bg-white border border-emerald-100 rounded-3xl overflow-hidden shadow-md hover:shadow-2xl hover:border-emerald-300 transition-all duration-300 group cursor-pointer flex flex-col justify-between"
             >
-              <div className="h-56 overflow-hidden relative bg-zinc-50 flex items-center justify-center p-2">
+              {/* Imagem do Álbum em Tamanho Normal / Expandido */}
+              <div className="h-72 sm:h-80 md:h-[400px] lg:h-[440px] w-full overflow-hidden relative bg-zinc-950 flex items-center justify-center">
                 <img
                   src={album.coverUrl}
                   alt={album.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`w-full h-full group-hover:scale-105 transition-transform duration-700 ${
+                    album.isLogoCover ? "object-contain p-6 bg-gradient-to-br from-emerald-950 via-zinc-900 to-emerald-900" : "object-cover"
+                  }`}
                   onError={(e) => {
-                    (e.target as HTMLElement).setAttribute("src", "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800");
+                    (e.target as HTMLElement).setAttribute("src", "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=1200");
                   }}
                 />
-                <span className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-md text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-md">
-                  {album.location}
+                
+                {/* Gradiente sutil inferior */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
+
+                <span className="absolute bottom-4 left-4 bg-black/70 backdrop-blur-md text-white text-xs font-mono font-bold px-3 py-1.5 rounded-lg border border-white/20 flex items-center gap-1.5">
+                  <MapPin className="w-3.5 h-3.5 text-theme-lime" />
+                  <span>{album.location}</span>
                 </span>
-                <span className="absolute top-3 right-3 bg-theme-forest/90 backdrop-blur-md text-white text-[10px] font-mono font-bold px-2.5 py-1 rounded-full border border-emerald-400/30 flex items-center space-x-1">
-                  <FolderKanban className="w-3 h-3 text-theme-lime" />
+                
+                <span className="absolute top-4 right-4 bg-theme-forest/95 backdrop-blur-md text-white text-xs font-mono font-bold px-3.5 py-1.5 rounded-full border border-emerald-400/40 flex items-center space-x-1.5 shadow-lg">
+                  <FolderKanban className="w-3.5 h-3.5 text-theme-lime" />
                   <span>{album.images.length} {album.images.length === 1 ? "Foto" : "Fotos"}</span>
                 </span>
+
+                <div className="absolute top-4 left-4 bg-theme-lime text-black p-2.5 rounded-full opacity-0 group-hover:opacity-100 transition-all duration-300 shadow-xl scale-90 group-hover:scale-100">
+                  <Maximize2 className="w-4 h-4" />
+                </div>
               </div>
 
-              <div className="p-5 space-y-2">
-                <h3 className="font-bold text-lg text-zinc-900 font-serif group-hover:text-theme-forest transition-colors">
-                  {album.title}
-                </h3>
-                <p className="text-xs text-zinc-600 line-clamp-2 leading-relaxed">
+              <div className="p-6 sm:p-7 space-y-3">
+                <div className="flex items-center justify-between">
+                  <h3 className="font-bold text-xl sm:text-2xl text-zinc-900 font-serif group-hover:text-theme-forest transition-colors">
+                    {album.title}
+                  </h3>
+                  <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                    {album.images.length} fotos
+                  </span>
+                </div>
+                <p className="text-sm text-zinc-600 leading-relaxed">
                   {album.description}
                 </p>
-                <div className="pt-2 flex items-center justify-between text-xs font-bold text-theme-forest">
-                  <span>Abrir Álbum ({album.images.length} Fotos)</span>
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <div className="pt-2 flex items-center justify-between text-sm font-bold text-theme-forest group-hover:text-emerald-700">
+                  <span className="flex items-center gap-1">
+                    <span>Abrir Álbum Completo</span>
+                    <span className="text-xs font-mono text-zinc-500 font-normal">({album.images.length} Registros)</span>
+                  </span>
+                  <ChevronRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
                 </div>
               </div>
             </div>
@@ -337,9 +365,9 @@ export default function PhotoGallery({ isEnglish }: PhotoGalleryProps) {
             <div
               key={photo.id}
               onClick={() => setActivePhoto(photo)}
-              className="group bg-white border border-emerald-100 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col transform hover:-translate-y-1"
+              className="group bg-white border border-emerald-100 rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col transform hover:-translate-y-1"
             >
-              <div className="relative h-60 overflow-hidden bg-zinc-900">
+              <div className="relative h-72 sm:h-80 overflow-hidden bg-zinc-900">
                 <img
                   src={photo.imageUrl}
                   alt={photo.title}
@@ -353,7 +381,7 @@ export default function PhotoGallery({ isEnglish }: PhotoGalleryProps) {
                 </div>
 
                 <div className="absolute bottom-3 left-3 right-3 text-white space-y-1">
-                  <h3 className="font-bold text-base font-serif leading-tight text-white drop-shadow">
+                  <h3 className="font-bold text-base sm:text-lg font-serif leading-tight text-white drop-shadow">
                     {photo.title}
                   </h3>
                   <div className="flex items-center space-x-2 text-[11px] text-emerald-200 font-mono">
@@ -363,7 +391,7 @@ export default function PhotoGallery({ isEnglish }: PhotoGalleryProps) {
                   </div>
                 </div>
 
-                <div className="absolute top-3 right-3 bg-theme-lime text-black p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
+                <div className="absolute top-3 right-3 bg-theme-lime text-black p-2.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity shadow-md">
                   <Maximize2 className="w-4 h-4" />
                 </div>
               </div>
@@ -553,26 +581,29 @@ export default function PhotoGallery({ isEnglish }: PhotoGalleryProps) {
                     Clique em qualquer miniatura abaixo para abrir a foto em modo minimalista tela cheia.
                   </p>
 
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                     {selectedAlbum.images.map((img, idx) => (
                       <div
                         key={img.id}
                         onClick={() => setActivePhotoIndex(idx)}
-                        className="bg-zinc-900 border border-zinc-800 rounded-xl overflow-hidden hover:border-emerald-500/50 transition-all duration-300 relative group cursor-pointer aspect-square flex items-center justify-center"
+                        className="bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden hover:border-emerald-400/70 transition-all duration-300 relative group cursor-pointer aspect-[4/3] flex items-center justify-center shadow-md"
                       >
                         <img
                           src={img.directUrl}
                           alt={img.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                           onError={(e) => {
-                            (e.target as HTMLElement).setAttribute("src", "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=400");
+                            (e.target as HTMLElement).setAttribute("src", "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800");
                           }}
                         />
-                        <span className="absolute bottom-1.5 left-1.5 bg-black/70 backdrop-blur-md text-white text-[9px] font-mono font-bold px-1.5 py-0.5 rounded">
+                        <span className="absolute bottom-2 left-2 bg-black/75 backdrop-blur-md text-white text-xs font-mono font-bold px-2 py-0.5 rounded-md border border-white/10">
                           {idx + 1}
                         </span>
-                        <div className="absolute inset-0 bg-emerald-500/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                          <Maximize2 className="w-5 h-5 text-white drop-shadow-lg" />
+                        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                          <span className="bg-theme-lime text-black text-xs font-bold font-mono px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg">
+                            <Maximize2 className="w-3.5 h-3.5" />
+                            <span>Ver Foto</span>
+                          </span>
                         </div>
                       </div>
                     ))}
